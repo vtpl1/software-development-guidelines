@@ -2,6 +2,10 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## Unreleased
+
+- CI and the enforcement map pin vtpl1/dev-process-tools v0.1.1 (links check skips code examples).
+
 ## 0.1.0 (2026-10-09)
 
 First draft, for review and pilot.

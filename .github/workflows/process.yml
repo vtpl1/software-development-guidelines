@@ -10,9 +10,9 @@ permissions:
 
 jobs:
   process:
-    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.1.0
+    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.1.1
     with:
       tier: lite
-      tools-ref: v0.1.0
+      tools-ref: v0.1.1
     secrets:
       tools-token: ${{ secrets.DEV_PROCESS_TOOLS_TOKEN }}

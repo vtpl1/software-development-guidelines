@@ -14,7 +14,7 @@ Every process rule that matters, with its ID and the thing that enforces it. Pri
 
 ## 2. Rules
 
-Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.1.0; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
+Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.1.1; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
 
 | ID | Rule | Source | Enforcer | How | Status |
 |---|---|---|---|---|---|
@@ -63,8 +63,8 @@ Call the reusable workflow of [vtpl1/dev-process-tools](https://github.com/vtpl1
 on: pull_request
 jobs:
   process:
-    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.1.0
-    with: { tier: full, tools-ref: v0.1.0 }
+    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.1.1
+    with: { tier: full, tools-ref: v0.1.1 }
     secrets: { tools-token: ${{ secrets.DEV_PROCESS_TOOLS_TOKEN }} }
 ```
 
