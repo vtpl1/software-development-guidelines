@@ -1,0 +1,37 @@
+# Verification report: <task ID>, PR #<n>
+
+> Posted as a PR comment by the verifier session. 250 words or fewer; line-level detail goes in PR review comments.
+
+**Verdict:** Pass / Pass with minor findings / Fail
+
+| Item | Value |
+|---|---|
+| Brief | |
+| Verification round | 1 / 2 / 3 (limit: [work-items-and-briefs.md](../../process/work-items-and-briefs.md) §6) |
+| Different-family verification (critical change) | yes / no / not required (families recorded in the ledger only) |
+| Requirements checked | FR-…, NFR-… |
+
+## Checks run
+
+| Check | Command | Result (observed) |
+|---|---|---|
+| All tests | | |
+| Holdouts | CI job | |
+| Lint and static analysis (pinned coding-guidelines configs) | | |
+| Scans | | |
+
+## Findings, most severe first
+
+| # | Severity | `path:line` | Defect | Required fix | Category | Rule ID | Cause |
+|---|---|---|---|---|---|---|---|
+| 1 | High | | | | | | |
+
+Category, rule ID and cause tags: [metrics-and-improvement.md](../../process/metrics-and-improvement.md) §4.
+
+## Coverage of the brief
+
+- [ ] Every done-checklist item verified
+- [ ] Every acceptance criterion has a test that actually asserts it
+- [ ] No test weakened, skipped or deleted without reason
+- [ ] Documents made untrue are updated
+- [ ] No change outside allowed paths

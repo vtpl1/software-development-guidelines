@@ -1,0 +1,92 @@
+# Review and verification
+
+How a change gets from a branch to `main`. Agents verify in depth; humans review and approve.
+
+## 1. The two layers
+
+| Layer | Who | Checks | Output |
+|---|---|---|---|
+| Verification | Verifier agent session, independent of the author | Every line of the diff against the brief, the spec and the pinned [coding guidelines](coding-standards.md) (cites rule IDs); runs all tests, including holdouts; looks for missing tests, edge cases, security issues, untrue documents | Verification report: pass, or findings with `path:line`, defect, required fix, most severe first |
+| Review | Human | That the right problem was solved; the verifier report; the tests prove the acceptance criteria; critical areas line by line; design fit | Approval in the repository host |
+
+The verifier never fixes what it finds. Findings go to a new implementer session.
+
+## 2. What the human reviewer reads
+
+In this order, stopping when satisfied:
+
+1. The PR description and the brief: is this the task that was asked?
+2. The verifier report: are findings closed?
+3. The acceptance tests: do they actually test the acceptance criteria? Tests are cheaper to read than code and catch the wrong-problem failure.
+4. The diff of critical areas (§2.1), line by line.
+5. A sample of the remaining diff. Full tier: at least one file per PR; read more when the verifier found anything high or critical.
+
+### 2.1 Critical areas
+
+This is the **only** list of critical areas; every other document links here. A change is **critical** if it touches one.
+
+| ID | Critical area |
+|---|---|
+| CA-1 | Authentication, authorisation, sessions, permissions |
+| CA-2 | Cryptography, key handling, signing |
+| CA-3 | Secrets handling |
+| CA-4 | Payment, billing, licensing |
+| CA-5 | Personal data, privacy, retention |
+| CA-6 | Data deletion and migration |
+| CA-7 | Update, rollback, firmware, installer |
+| CA-8 | Safety functions |
+| CA-9 | Concurrency primitives, `unsafe`, cgo or native code |
+| CA-10 | Infrastructure, deployment, CI configuration, branch protection, scanner and licence policy, agent configuration |
+| CA-11 | Public API, SDK and contract changes |
+
+Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository host requests the right approver automatically. A project may add areas in its `README.md`; it may not remove one.
+
+### 2.2 Controls on critical changes
+
+| Control | Lite | Full |
+|---|---|---|
+| Second human approves (not the brief author) | Must | Must |
+| Human reads the diff of the critical part line by line | Must | Must |
+| Verifier from a different model family ([ai-usage-policy.md](ai-usage-policy.md) §4) | Should | Must |
+| Holdout tests | — | Must |
+| Mutation score floor ([testing-and-quality-gates.md](testing-and-quality-gates.md) §4) | — | Should |
+| Security role session | — | Must for CA-1 to CA-7 and CA-10 |
+
+## 3. Merge rules
+
+| Rule | Lite | Full |
+|---|---|---|
+| PR required, no direct push to `main` | Must | Must |
+| CI green, enforced by branch protection | Must | Must |
+| Verifier pass recorded on the PR | Must | Must |
+| Human approval | Critical changes (§2.1) | Every PR |
+| Approver is not the brief author | Must for critical changes | Must for critical changes |
+| Critical change: controls of §2.2 | Must | Must |
+| Contract change: architect approval | — | Must |
+| Admins can bypass protection | Must not | Must not |
+
+## 4. Verifier configuration
+
+- Fresh session, no access to the implementer's conversation.
+- Different model family from the author for critical changes (§2.2).
+- Sees holdout **results** from CI (which tests passed or failed, by ID), never their source. Only the test author and the QA lead read holdout source.
+- Its report fits 250 words; detail goes in PR comments at the line.
+- Its verdict is one of: **Pass**, **Pass with minor findings** (no fix needed to merge), **Fail**.
+- A verifier that finds nothing on a large diff is itself checked: the reviewer reads more of the diff.
+
+## 5. Solo-owner exception
+
+A project with one human may run only with these controls:
+
+1. The repository host enforces branch protection and required checks. If the hosting plan does not allow it on private repositories, upgrade the plan before relying on agents to merge-ready work.
+2. Every PR has a verifier report from a session of a different model family from the implementer.
+3. Critical changes wait 24 hours between the verifier pass and the owner's merge, and the owner reads the diff of the critical part.
+4. An external human (another team, a contractor, an advisor) reviews a sample of 10 % of merged PRs every month, and all critical ones, and records findings.
+5. Every gate still has a second signature, from the external reviewer.
+6. The exception has an end date in the project `README.md`, at most 6 months away, renewable once by the process owner.
+
+## 6. Review turnaround
+
+- Human review starts within 1 working day of the verifier pass.
+- A PR open more than 5 working days is either merged, sent back with findings, or closed.
+- Review time is part of planning (see [full-process.md](full-process.md) P3).

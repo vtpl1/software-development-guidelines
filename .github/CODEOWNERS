@@ -1,0 +1,6 @@
+# Process owner owns everything; critical paths need the security lead too (AGENTS.md).
+* @vtpl1
+/process/security-and-provenance.md @vtpl1
+/process/ai-usage-policy.md @vtpl1
+/process/enforcement-map.md @vtpl1
+/.github/ @vtpl1

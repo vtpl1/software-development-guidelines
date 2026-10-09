@@ -1,0 +1,52 @@
+# agent-config.yaml: pinned agent configuration for this repository.
+# Rules: process/agent-configuration.md. Critical area CA-10: change only by PR with
+# the evaluation in §2 there. Agents never edit this file.
+
+version: "2026.10.1"            # bump on every change
+tier: full                      # lite | full
+
+roles:                          # exact model version IDs; never "latest"
+  implementer:  { provider: "<provider A>", family: "<family A>", model: "<exact model id>" }
+  test-author:  { provider: "<provider A>", family: "<family A>", model: "<exact model id>" }
+  verifier:     { provider: "<provider B>", family: "<family B>", model: "<exact model id>" }
+  architect:    { provider: "<provider A>", family: "<family A>", model: "<exact model id>" }
+  security:     { provider: "<provider B>", family: "<family B>", model: "<exact model id>" }
+  docs:         { provider: "<provider A>", family: "<family A>", model: "<exact model id>" }
+
+agent-tool:
+  name: "<coding agent CLI>"
+  version: "<x.y.z>"
+  auto-update: false
+
+instructions:
+  agents-md: "AGENTS.md"
+  operating-rules: "https://github.com/vtpl1/software-development-guidelines@<vX.Y.Z>"
+  coding-guidelines: "https://github.com/vtpl1/coding-guidelines@<vX.Y.Z>"
+  process-tools: "https://github.com/vtpl1/dev-process-tools@<vX.Y.Z>"
+
+skills: []                      # - { name: "<skill>", version: "<x.y.z>" }
+mcp-servers: []                 # - { name: "<server>", version: "<x.y.z>", tools: [<allowed tools>] }
+
+permissions:
+  allowed-commands: ["<ci script>", "git status", "git diff", "git commit", "git push"]
+  denied-paths: [".github/", "agent-config.yaml", "CODEOWNERS", "<lint configs>", "<suppression files>"]
+  network-allowlist: ["<package registry>", "<repository host>"]
+  merge: false
+  deploy: false
+
+hooks:
+  commit-msg: "python -m dev_process_tools attribution --commit-msg"   # vtpl1/dev-process-tools@<tag>
+  pre-push: "<ci script> checks"
+
+environment:
+  dev-container: "<registry>/<image>@sha256:<digest>"
+
+limits:
+  max-rework-rounds: 3          # work-items-and-briefs.md §6
+  default-token-budget: "<tokens per task>"
+
+evaluation:                     # agent-configuration.md §3
+  golden-set: "<path or private repository>"
+  last-run: "YYYY-MM-DD"
+  holdout-pass-rate: "<n/N>"
+  mean-rework-rounds: "<x.x>"
