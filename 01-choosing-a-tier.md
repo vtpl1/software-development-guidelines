@@ -46,7 +46,7 @@ Common tailoring:
 | Lite project adds a threat model | Lite project with internet exposure |
 | Full project skips the hardware or field gate | Pure cloud software |
 | Full project merges design notes into ADRs | Fewer than 20 decisions expected |
-| Full project with one human | Allowed only with the solo-owner controls in [process/review-and-verification.md](process/review-and-verification.md) §5, and an end date for the exception |
+| Full project with one human | Allowed only with the solo-owner controls in [process/review-and-verification.md](process/review-and-verification.md) §5, and an end date for the exception; with no external reviewer or one model family, also §5.1 |
 
 ## 5. What each tier costs
 

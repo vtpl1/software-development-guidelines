@@ -85,6 +85,17 @@ A project with one human may run only with these controls:
 5. Every gate still has a second signature, from the external reviewer.
 6. The exception has an end date in the project `README.md`, at most 6 months away, renewable once by the process owner.
 
+### 5.1 Solo owner with no external reviewer or second model family
+
+When no external human is available (controls 4 and 5), or only one model family is approved (control 2), the owner may run the project only with all of these:
+
+1. The owner records a decision naming which of controls 2, 4 and 5 cannot be met, why, and the risk accepted. The end date of control 6 applies to it.
+2. Holdout tests run in CI on **every** PR, not only critical ones, and their source is unreadable by implementer and verifier sessions ([roles-and-raci.md](roles-and-raci.md) §4).
+3. For a re-engineering project, the oracle diff ([re-engineering.md](re-engineering.md) §7.2) is a required check on every PR.
+4. Without a second family, the owner reads the whole critical diff line by line, as in [ai-usage-policy.md](ai-usage-policy.md) §4, and records it on the PR.
+5. Without an external reviewer, each gate's second signature is replaced by the gate's evidence pack, produced by tools only, and the owner's signature carries the line "single-signature gate, DEC-nnn". Every month a fresh verifier session re-verifies a 10 % sample of merged PRs, and the owner records its findings.
+6. Control 1 still holds: no exception exists while the repository host cannot enforce branch protection and required checks.
+
 ## 6. Review turnaround
 
 - Human review starts within 1 working day of the verifier pass.

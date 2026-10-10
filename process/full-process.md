@@ -63,7 +63,7 @@ Roles are defined in [roles-and-raci.md](roles-and-raci.md). One person may hold
 
 How to write all of these: [../specification/spec-writing-guide.md](../specification/spec-writing-guide.md).
 
-Agents may draft requirements from interviews, research and existing systems. A human reviews each one against [../specification/requirement-checklist.md](../specification/requirement-checklist.md).
+Agents may draft requirements from interviews, research and existing systems. Rebuilding an existing system follows [re-engineering.md](re-engineering.md). A human reviews each one against [../specification/requirement-checklist.md](../specification/requirement-checklist.md).
 
 **G1 criteria:** every MVP requirement passes the checklist; every MVP requirement has acceptance criteria or a dated plan for them; no open question blocks an MVP requirement without an owner and a due date; the spec is tagged `spec-vX.Y`.
 
