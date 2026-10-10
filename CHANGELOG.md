@@ -4,7 +4,8 @@
 
 ## Unreleased
 
-- CI and the enforcement map pin vtpl1/dev-process-tools v0.1.1 (links check skips code examples).
+- CI and the enforcement map pin vtpl1/dev-process-tools v0.2.0 (links check skips code examples; new `ci` command).
+- Enforcement map §3 and `AGENTS.md` describe running every PR check locally with `ci --merge`.
 
 ## 0.1.0 (2026-10-09)
 

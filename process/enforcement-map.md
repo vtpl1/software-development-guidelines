@@ -14,7 +14,7 @@ Every process rule that matters, with its ID and the thing that enforces it. Pri
 
 ## 2. Rules
 
-Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.1.1; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
+Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.2.0; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
 
 | ID | Rule | Source | Enforcer | How | Status |
 |---|---|---|---|---|---|
@@ -63,12 +63,26 @@ Call the reusable workflow of [vtpl1/dev-process-tools](https://github.com/vtpl1
 on: pull_request
 jobs:
   process:
-    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.1.1
-    with: { tier: full, tools-ref: v0.1.1 }
+    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.2.0
+    with: { tier: full, tools-ref: v0.2.0 }
     secrets: { tools-token: ${{ secrets.DEV_PROCESS_TOOLS_TOKEN }} }
 ```
 
-It runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`. Install the commit-msg hook once per clone:
+The workflow runs one command, `ci`, which runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`, and prints one PASS, FAIL or SKIP line per step.
+
+**Run the same checks locally** before opening a PR, or to record evidence on a PR when CI cannot run. `--merge` checks the merge of the PR into its base, as CI does, in a temporary worktree:
+
+```sh
+export PYTHONPATH=../dev-process-tools/src
+gh pr view <number> --json title,body --jq '.title + "\n\n" + .body' > pr.txt
+git fetch origin
+python -m dev_process_tools ci --merge --base origin/main --head origin/<branch> \
+  --head-ref <branch> --pr-text pr.txt --tier <lite|full>
+```
+
+Local output is evidence, not a substitute: the merge rules of [review-and-verification.md](review-and-verification.md) §3 still apply.
+
+Install the commit-msg hook once per clone:
 
 ```sh
 # .git/hooks/commit-msg
