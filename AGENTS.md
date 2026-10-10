@@ -13,6 +13,8 @@ export PYTHONPATH=../dev-process-tools/src
 python -m dev_process_tools links .
 python -m dev_process_tools size . --tier lite
 python -m dev_process_tools attribution --range origin/main..HEAD
+# every PR check at once, on the merge of the branch into main (as CI runs it):
+python -m dev_process_tools ci --merge --base origin/main --head HEAD --head-ref <branch> --tier lite
 ```
 
 ## Repository rules

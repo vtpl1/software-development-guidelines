@@ -2,6 +2,11 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## Unreleased
+
+- CI and the enforcement map pin vtpl1/dev-process-tools v0.2.0 (links check skips code examples; new `ci` command).
+- Enforcement map §3 and `AGENTS.md` describe running every PR check locally with `ci --merge`.
+
 ## 0.1.0 (2026-10-09)
 
 First draft, for review and pilot.
