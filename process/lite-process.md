@@ -40,7 +40,7 @@ C1 passes when the owner and the reviewer have read the one-pager and agree it i
 Set up the repository before the first task:
 
 - `main` protected: pull requests only, CI must pass, no force-push.
-- CI runs build, unit tests, lint, a secret scan and a dependency scan.
+- The CI script ([source-control-and-release.md](source-control-and-release.md) §3) runs build, unit tests, lint, a secret scan and a dependency scan.
 - Lint and format use the baseline configurations of the pinned [coding guidelines](coding-standards.md) release.
 - The repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1), from the [Lite templates](../templates/lite/); `agent-config.yaml` may omit the evaluation section.
 - The required checks of [enforcement-map.md](enforcement-map.md) §3: attribution, allowed paths, test weakening.

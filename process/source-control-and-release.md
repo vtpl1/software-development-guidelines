@@ -13,7 +13,7 @@
 |---|---|
 | Default branch | `main`, protected |
 | Direct push to `main` | Disabled for everyone, including admins |
-| Required status checks | All CI jobs in §3 |
+| Required status checks | `process`, posted by an attested CI run (§3.1) |
 | Required approvals | Lite: 0 by default, 1 for files matched by `CODEOWNERS` critical-area paths ([review-and-verification.md](review-and-verification.md) §2.1). Full: 1, plus code owners |
 | Dismiss approvals on new commits | On |
 | Force-push and deletion of `main` | Disabled |
@@ -33,15 +33,15 @@ Every repository starts from the organisation template repository for its tier, 
 | `docs/process/agent-operating-rules.md` | A copy of [agent-operating-rules.md](agent-operating-rules.md) at the pinned tag, never edited, so sessions can read it without access to this repository |
 | `agent-config.yaml` | Pinned agent configuration ([agent-configuration.md](agent-configuration.md) §1) |
 | Agent tool settings (for example `.claude/settings.json`) | Attribution off; denied paths from `agent-config.yaml`; merge, force-push and hook bypass denied |
-| `.github/workflows/process.yml` | The pinned process checks ([enforcement-map.md](enforcement-map.md) §3) |
+| Git hooks, installed by `init` | `commit-msg` attribution check and a `pre-push` run of `ci --merge` ([enforcement-map.md](enforcement-map.md) §3) |
 | `CODEOWNERS` | Critical-area paths ([review-and-verification.md](review-and-verification.md) §2.1) and denied paths |
 | PR template, `docs/briefs/` | Hand-off form; briefs named `<task-id>.md` |
 
-The repository host applies branch protection (§2) and the required `process` check to every repository through organisation rulesets, so a new repository has them before its first commit. A dependency update bot proposes new tags of the pinned organisation repositories; projects adopt them at the next gate ([README](../README.md#changing-these-guidelines)).
+The repository host applies branch protection (§2) and the required `process` status to every repository through organisation rulesets, so a new repository has them before its first commit. A dependency update bot proposes new tags of the pinned organisation repositories; projects adopt them at the next gate ([README](../README.md#changing-these-guidelines)).
 
 ## 3. Continuous integration
 
-CI logic lives in one script per repository (for example `ci.py`, `Makefile`, `taskfile`) that runs the same way locally and on the CI host. Workflow files only call it.
+CI logic lives in one script per repository (for example `ci.py`, `Makefile`, `taskfile`) that runs the same way on every developer machine and on the build machine (§3.1).
 
 | Stage | Lite | Full |
 |---|---|---|
@@ -61,21 +61,21 @@ CI logic lives in one script per repository (for example `ci.py`, `Makefile`, `t
 
 Shared CI logic is versioned in its own repository and pinned by each consumer.
 
-**CI time budget.** Agents iterate against CI, so its speed sets the pace of every task. Required PR checks should finish within 10 minutes at the 90th percentile, using dependency and build caches. A suite that cannot meet the budget may run on a PR only for the code the change affects, when that selection is part of the CI script (CA-10) and the full suite runs on every merge to `main`. A critical change always runs the full suite.
+**CI time budget.** Agents iterate against CI, so its speed sets the pace of every task. The PR run of the CI script should finish within 10 minutes at the 90th percentile, using dependency and build caches. A suite that cannot meet the budget may run on a PR only for the code the change affects, when that selection is part of the CI script (CA-10) and the build machine runs the full suite on every merge to `main` (§3.1). A critical change always runs the full suite before merge.
 
-### 3.1 Attested local CI
+### 3.1 Local CI and attestation
 
-The full CI script may run on the developer's machine instead of the CI host, so a change merges without waiting in a hosted queue. Allowed in Lite for non-critical changes; in Full only as tailoring the process owner approves ([../01-choosing-a-tier.md](../01-choosing-a-tier.md) §4).
+No hosted CI runner is used. The CI script runs on the author's machine, and the repository host trusts its result only through a signed attestation.
 
-1. A human runs `dev-process-tools ci --merge --attest` inside the pinned dev container. On a pass it signs an attestation with the human's own key, holding the tree hash of the merge result, the container digest, the tools version and the result of each step, and posts it as the `local-ci` status of the PR's head commit.
-2. A required hosted job, under 1 minute, verifies the attestation: the signer is on the human allowlist, the tree hash matches the current merge result, the digest and tools version match the pins. The same job runs the fast process checks ([enforcement-map.md](enforcement-map.md) §3).
-3. Every merge to `main` runs the full CI script on the CI host. A failure opens a revert PR at once and records a finding against the signer.
-4. The CI host reruns the full script on a random 10 % of merged PRs. A result that differs from its attestation is an incident.
+1. The human who owns the change runs `dev-process-tools ci --merge --attest` inside the pinned dev container before opening or updating a PR. On a pass it signs an attestation with that human's own key, holding the tree hash of the merge result, the container digest, the tools version and the result of each step. It posts the attestation as the `process` status of the PR's head commit. Branch protection requires that status (§2).
+2. Whoever merges first runs `dev-process-tools attest-verify`: the signer is on the human allowlist, the tree hash matches the current merge result, and the digest and tools version match the pins.
+3. A scheduled job on an organisation build machine runs the full CI script on `main` after each merge, and nightly. A failure opens a revert PR at once and records a finding against the signer.
+4. The build machine reruns the full script on a random 10 % of merged PRs. A result that differs from its attestation is an incident.
 
 Limits:
 
-- Only human keys sign. Agent identities have no signing key and no permission to set the `local-ci` status.
-- A critical change ([review-and-verification.md](review-and-verification.md) §2.1) runs the full script on the CI host before merge.
+- Only human keys sign. Agent identities have no signing key and no permission to set a commit status.
+- A critical change ([review-and-verification.md](review-and-verification.md) §2.1) also needs an attestation from the second human approver's own run.
 - A new commit or a moved base invalidates the attestation.
 - Approval and verification rules are unchanged ([review-and-verification.md](review-and-verification.md) §3).
 

@@ -7,7 +7,7 @@ Every process rule that matters, with its ID and the thing that enforces it. Pri
 | Type | Meaning |
 |---|---|
 | **Host** | A repository-host setting (branch protection, required reviews, `CODEOWNERS`, permissions, environment protection). Cannot be skipped. |
-| **CI** | A required CI job fails the PR. |
+| **CI** | The required `process` status fails the PR. The `ci` command sets it from an attested run on the author's machine; the build machine repeats it on `main` ([source-control-and-release.md](source-control-and-release.md) §3.1). |
 | **Hook** | A local git or agent-tool hook blocks the action; CI repeats the check, because hooks can be skipped. |
 | **Tool** | A script or tool produces the record (status, ledger) the rule depends on. |
 | **Review** | A verifier or human checks it. Weakest; used only where nothing else can. |
@@ -23,7 +23,7 @@ Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl
 | PRC-03 | Change only the brief's allowed paths | [agent-operating-rules.md](agent-operating-rules.md) §1 | CI | `dev-process-tools brief-paths` | ready |
 | PRC-04 | Agents never merge | [agent-operating-rules.md](agent-operating-rules.md) §3 | Host | Agent identities have no merge permission | setting |
 | PRC-05 | No direct push or force-push to `main`; no admin bypass | [source-control-and-release.md](source-control-and-release.md) §2 | Host | Branch protection, "include administrators" | setting |
-| PRC-06 | CI green before merge: hosted, or an attested local run the host verifies | [source-control-and-release.md](source-control-and-release.md) §2, §3.1 | Host, CI | Required status checks; `dev-process-tools attest-verify` for the `local-ci` status; full CI on `main` with automatic revert | setting; attestation: build |
+| PRC-06 | CI green before merge, by an attested run the merger verifies | [source-control-and-release.md](source-control-and-release.md) §2, §3.1 | Host, CI | Required `process` status; `dev-process-tools attest-verify`; build machine reruns `main` and opens a revert on failure | setting; attestation: build |
 | PRC-07 | Human approval: every PR (Full), critical changes (Lite) | [review-and-verification.md](review-and-verification.md) §3 | Host | Required reviews; `CODEOWNERS` | setting |
 | PRC-08 | Critical areas mapped to paths | [review-and-verification.md](review-and-verification.md) §2.1 | CI | Every path in the project's CA list is covered by `CODEOWNERS` | build |
 | PRC-09 | Author never verifies; different family on critical changes | [roles-and-raci.md](roles-and-raci.md) §4 | Tool, Review | Ledger shows verifier session and family differ from author | build |
@@ -57,21 +57,7 @@ Rules enforced only by review (PRC-31, PRC-32, and the judgement parts of PRC-09
 
 ## 3. Wiring in a repository
 
-Call the reusable workflow of [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools), pinned to a tag, as a required check:
-
-```yaml
-# .github/workflows/process.yml
-on: pull_request
-jobs:
-  process:
-    uses: vtpl1/dev-process-tools/.github/workflows/process-checks.yml@v0.2.0
-    with: { tier: full, tools-ref: v0.2.0 }
-    secrets: { tools-token: ${{ secrets.DEV_PROCESS_TOOLS_TOKEN }} }
-```
-
-The workflow runs one command, `ci`, which runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`, and prints one PASS, FAIL or SKIP line per step.
-
-**Run the same checks locally** before opening a PR, or to record evidence on a PR when CI cannot run. `--merge` checks the merge of the PR into its base, as CI does, in a temporary worktree:
+No hosted CI runner is used ([source-control-and-release.md](source-control-and-release.md) §3.1). Branch protection requires the `process` status; the `ci` command of [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools), at the tag `agent-config.yaml` pins, produces it. `ci` runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`, and prints one PASS, FAIL or SKIP line per step. `--merge` checks the merge of the PR into its base in a temporary worktree:
 
 ```sh
 export PYTHONPATH=../dev-process-tools/src
@@ -81,7 +67,7 @@ python -m dev_process_tools ci --merge --base origin/main --head origin/<branch>
   --head-ref <branch> --pr-text pr.txt --tier <lite|full>
 ```
 
-Local output is evidence, not a substitute: the merge rules of [review-and-verification.md](review-and-verification.md) §3 still apply.
+Until `--attest` exists, paste this output into the PR's "How it was tested" section; the person merging reruns it before merging.
 
 Install the commit-msg hook once per clone:
 
@@ -92,7 +78,7 @@ PYTHONPATH=../dev-process-tools/src python -m dev_process_tools attribution --co
 
 Set-up and access for the private repository: its README.
 
-**New repositories** get this workflow, the hooks and the agent tool settings from the repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1); organisation rulesets make the `process` check required. `conformance` (PRC-34) checks that:
+**New repositories** get the hooks and the agent tool settings from the repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1); organisation rulesets make the `process` status required. `conformance` (PRC-34) checks that:
 
 - every baseline file is present;
 - the copy of the operating rules matches the pinned tag byte for byte;
@@ -108,8 +94,8 @@ The tools are organisation assets, not project code. Plan:
 2. **Done in v0.1.0:** the `ready` checks, rebuilt as a package that meets coding-guidelines v0.3.0, plus `suppressions` (PRC-33).
 3. Extract and generalise from VRTCX `tools/docs/`: `next_id.py` and `check_ids.py` (PRC-19), `check_concise.py` (PRC-22), `gen_index.py` and `install_hooks.py` (PRC-23), `lookup.py`, and `task.py` (task status from branches and PRs; extend it for PRC-26).
 4. Build the `build` items, in this order of value: PRC-34 with `init` and the template repositories, PRC-24, PRC-02 and PRC-01, PRC-10, PRC-08, PRC-25, PRC-18 and PRC-30, PRC-29, PRC-09.
-5. Provide reusable CI workflow definitions that call the tools, so a project adopts all checks with one pinned reference.
-6. Build attested local CI ([source-control-and-release.md](source-control-and-release.md) §3.1): `ci --attest`, `attest-verify`, the post-merge revert workflow and the 10 % rerun.
+5. Install every check as git hooks and one `ci` command through `init`, so a project adopts all checks with one pinned version.
+6. Build attested local CI ([source-control-and-release.md](source-control-and-release.md) §3.1): `ci --attest`, `attest-verify`, and the build machine's scheduled run on `main` with revert and the 10 % rerun.
 7. Extend the task-status tool to report task flow time by stage ([metrics-and-improvement.md](metrics-and-improvement.md) §1), and add the automation that starts verifier and fix sessions ([review-and-verification.md](review-and-verification.md) §4).
 
 Owner: engineering lead of the process owner's team. The repository's README roadmap tracks steps 3 to 5.

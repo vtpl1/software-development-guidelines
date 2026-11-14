@@ -22,7 +22,7 @@
 | Check | Command | Result (observed) |
 |---|---|---|
 | All tests | | |
-| Holdouts | CI job | |
+| Holdouts | Build machine run | |
 | Lint and static analysis (pinned coding-guidelines configs) | | |
 | Scans | | |
 
