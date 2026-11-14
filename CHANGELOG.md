@@ -4,9 +4,10 @@
 
 ## 1.0.0 (2026-11-14)
 
-MAJOR: loosens PRC-06.
+MAJOR: loosens PRC-06; no hosted CI.
 
-- PRC-06: CI may pass by an attested local run that the host verifies ([source-control-and-release.md](process/source-control-and-release.md) §3.1). Lite: non-critical changes. Full: by approved tailoring only. Critical changes still run CI on the host before merge.
+- PRC-06: CI passes by an attested run on the author's machine, verified by whoever merges ([source-control-and-release.md](process/source-control-and-release.md) §3.1). A build machine reruns `main` and opens a revert on failure. A critical change also needs the second approver's own attested run.
+- No GitHub Actions: this repository's workflow is removed; repositories get the checks as git hooks and the `ci` command.
 - Agent operating rules: agents never sign, post or alter a CI status or attestation.
 
 ## 0.2.0 (2026-11-14)

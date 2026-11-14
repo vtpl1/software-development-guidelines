@@ -33,7 +33,7 @@ An exception needs the security lead's written approval and an expiry date.
 
 ## 3. Secrets
 
-- Secrets live in a secret manager or the CI host's secret store, never in a repository, a brief, a prompt or a log.
+- Secrets live in a secret manager or the build machine's secret store, never in a repository, a brief, a prompt or a log.
 - Agents run with the least privilege needed: no production credentials, ever.
 - A leaked secret is rotated at once; then the incident is recorded.
 

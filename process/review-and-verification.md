@@ -57,7 +57,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 | Rule | Lite | Full |
 |---|---|---|
 | PR required, no direct push to `main` | Must | Must |
-| CI green, enforced by branch protection; attested local CI where allowed ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
+| CI green: the attested `process` status, required by branch protection ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
 | Verifier pass recorded on the PR | Must | Must |
 | Human approval | Critical changes (§2.1) | Every PR |
 | Approver is not the brief author | Must for critical changes | Must for critical changes |
@@ -67,7 +67,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 
 ## 4. Verifier configuration
 
-- Started by automation, not by a person, when a PR opens or changes and its CI passes. A Fail verdict starts the next implementer round the same way, up to the rework limit ([work-items-and-briefs.md](work-items-and-briefs.md) §6).
+- Started by automation on the build machine, not by a person, when a PR opens or changes and its `process` status passes. A Fail verdict starts the next implementer round the same way, up to the rework limit ([work-items-and-briefs.md](work-items-and-briefs.md) §6).
 - Fresh session, no access to the implementer's conversation.
 - Different model family from the author for critical changes (§2.2).
 - Sees holdout **results** from CI (which tests passed or failed, by ID), never their source. Only the test author and the QA lead read holdout source.
