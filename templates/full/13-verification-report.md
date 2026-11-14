@@ -11,6 +11,12 @@
 | Different-family verification (critical change) | yes / no / not required (families recorded in the ledger only) |
 | Requirements checked | FR-…, NFR-… |
 
+## Review packet
+
+| Requirement | Acceptance tests | Critical areas touched | Suggested sample |
+|---|---|---|---|
+| <ID> | <test names> | <path: CA-ID, or none> | <path> |
+
 ## Checks run
 
 | Check | Command | Result (observed) |

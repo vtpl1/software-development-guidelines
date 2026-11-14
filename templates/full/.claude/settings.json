@@ -1,0 +1,18 @@
+{
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
+  "permissions": {
+    "deny": [
+      "Edit(/.github/**)",
+      "Edit(/agent-config.yaml)",
+      "Edit(**/CODEOWNERS)",
+      "Edit(/.claude/**)",
+      "Edit(/docs/process/**)",
+      "Edit(/<lint and suppression config paths>)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git merge *)",
+      "Bash(gh pr merge *)",
+      "Bash(git commit *--no-verify*)"
+    ]
+  }
+}

@@ -42,8 +42,7 @@ Set up the repository before the first task:
 - `main` protected: pull requests only, CI must pass, no force-push.
 - CI runs build, unit tests, lint, a secret scan and a dependency scan.
 - Lint and format use the baseline configurations of the pinned [coding guidelines](coding-standards.md) release.
-- [`AGENTS.md`](../templates/lite/AGENTS.md) at the root, plus the [PR template](../templates/lite/pull-request-template.md).
-- A pinned `agent-config.yaml` ([agent-configuration.md](agent-configuration.md) §1; Lite may omit the evaluation section).
+- The repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1), from the [Lite templates](../templates/lite/); `agent-config.yaml` may omit the evaluation section.
 - The required checks of [enforcement-map.md](enforcement-map.md) §3: attribution, allowed paths, test weakening.
 
 ## 4. Build loop (one task)

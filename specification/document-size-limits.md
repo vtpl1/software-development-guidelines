@@ -92,7 +92,8 @@ In this order:
 2. **Move.** Rationale to a decision, design to an ADR, examples to acceptance criteria, history to the ADR's History section. Link by ID.
 3. **Point.** If the text restates a rule held elsewhere, replace it with the ID or section link.
 4. **Split by topic.** One module, component or concern per file, never "part 1" and "part 2".
-5. **Core and detail.** For always-loaded rules, keep a short core file with one paragraph per rule, and a detail file with the same section numbers that sessions look up only when needed.
+5. **Enforce, then point.** A rule that a hook or CI check enforces needs one line in an always-loaded file, naming the check; its detail stays in the source document.
+6. **Core and detail.** For always-loaded rules, keep a short core file with one paragraph per rule, and a detail file with the same section numbers that sessions look up only when needed.
 
 ## 6. Guardrails: limits must not cost meaning
 

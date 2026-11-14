@@ -4,7 +4,7 @@ How this organisation builds software when AI agent sessions write most of the c
 
 | Item | Value |
 |---|---|
-| Version | 0.1.2 (2026-11-14), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
+| Version | 0.2.0 (2026-11-14), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
 | Owner | Head of Engineering (process owner) |
 | Applies to | Every software project, product and internal tool |
 | Companion repositories | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) (how code is written), [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) (checks that enforce these rules) |
@@ -46,8 +46,8 @@ How this organisation builds software when AI agent sessions write most of the c
 | [specification/writing-rules.md](specification/writing-rules.md) | How every document, brief and report is written | Both |
 | [specification/document-size-limits.md](specification/document-size-limits.md) | Item, file and per-task load limits; counting; enforcement | Both |
 | [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) | Checks that enforce these rules in CI: attribution, allowed paths, test weakening, size, links, suppressions ([enforcement-map.md](process/enforcement-map.md) §3) | Both |
-| [templates/lite/](templates/lite/) | Project one-pager, task brief, PR, `AGENTS.md` (plus `agent-config.yaml` from full/) | Lite |
-| [templates/full/](templates/full/) | Vision, requirements, NFR, ADR, design note, threat model, test plan, decision log, brief, release checklist, runbook, traceability, verification report, hand-off, incident review, glossary, spike report, change request, PR, `AGENTS.md`, `agent-config.yaml` | Full |
+| [templates/lite/](templates/lite/) | Project one-pager, task brief, PR, `AGENTS.md` (plus `agent-config.yaml`, `CLAUDE.md` and `.claude/settings.json` from full/) | Lite |
+| [templates/full/](templates/full/) | Vision, requirements, NFR, ADR, design note, threat model, test plan, decision log, brief, release checklist, runbook, traceability, verification report, hand-off, incident review, glossary, spike report, change request, PR, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `agent-config.yaml` | Full |
 
 ## Related organisation standards
 
