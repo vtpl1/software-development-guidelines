@@ -2,6 +2,15 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 0.2.0 (2026-11-14)
+
+MINOR: new and stricter rules.
+
+- New PRC-34: every repository conforms to its tier baseline ([source-control-and-release.md](process/source-control-and-release.md) §2.1), created from a template repository or `init`, enforced by organisation rulesets and `conformance`.
+- Each repository keeps a copy of the operating rules at the pinned tag; `AGENTS.md` templates link to it. New templates: `CLAUDE.md` and `.claude/settings.json` (attribution off, denied paths and commands).
+- Speed: task flow time by stage; verifier and fix rounds started by automation; full local CI before a PR; CI time budget of 10 minutes; agent-drafted briefs approved in one PR; verification report as review packet; review starts within 4 working hours; tasks default to 0.5 to 1 agent-day; prebuilt dev container.
+- Size limits: a rule enforced by a check costs one line in always-loaded files.
+
 ## 0.1.2 (2026-11-14)
 
 PATCH: fixes only; no rule changes.

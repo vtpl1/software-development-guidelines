@@ -20,7 +20,24 @@
 | Signed commits | Full: required |
 | Secret scanning and push protection | On |
 | Dependency update bot | On, weekly |
-| Root files | `README.md`, `AGENTS.md`, `CODEOWNERS`, `LICENSE`, `SECURITY.md` (Full), PR template, issue templates |
+| Root files | The repository baseline (§2.1), `LICENSE`, `SECURITY.md` (Full), issue templates |
+
+### 2.1 Repository baseline
+
+Every repository starts from the organisation template repository for its tier, or from `dev-process-tools init --tier <lite|full>` for an existing repository. Both produce these files from [templates/](../templates/):
+
+| File | Holds |
+|---|---|
+| `README.md` | Tier, owner, "Process tailoring" ([../01-choosing-a-tier.md](../01-choosing-a-tier.md) §4) |
+| `AGENTS.md`, and `CLAUDE.md` containing `@AGENTS.md` | Repository-specific agent rules |
+| `docs/process/agent-operating-rules.md` | A copy of [agent-operating-rules.md](agent-operating-rules.md) at the pinned tag, never edited, so sessions can read it without access to this repository |
+| `agent-config.yaml` | Pinned agent configuration ([agent-configuration.md](agent-configuration.md) §1) |
+| Agent tool settings (for example `.claude/settings.json`) | Attribution off; denied paths from `agent-config.yaml`; merge, force-push and hook bypass denied |
+| `.github/workflows/process.yml` | The pinned process checks ([enforcement-map.md](enforcement-map.md) §3) |
+| `CODEOWNERS` | Critical-area paths ([review-and-verification.md](review-and-verification.md) §2.1) and denied paths |
+| PR template, `docs/briefs/` | Hand-off form; briefs named `<task-id>.md` |
+
+The repository host applies branch protection (§2) and the required `process` check to every repository through organisation rulesets, so a new repository has them before its first commit. A dependency update bot proposes new tags of the pinned organisation repositories; projects adopt them at the next gate ([README](../README.md#changing-these-guidelines)).
 
 ## 3. Continuous integration
 
@@ -43,6 +60,8 @@ CI logic lives in one script per repository (for example `ci.py`, `Makefile`, `t
 | Artefact signing | — | Must on release builds |
 
 Shared CI logic is versioned in its own repository and pinned by each consumer.
+
+**CI time budget.** Agents iterate against CI, so its speed sets the pace of every task. Required PR checks should finish within 10 minutes at the 90th percentile, using dependency and build caches. A suite that cannot meet the budget may run on a PR only for the code the change affects, when that selection is part of the CI script (CA-10) and the full suite runs on every merge to `main`. A critical change always runs the full suite.
 
 ## 4. Versioning
 

@@ -2,7 +2,7 @@
 
 <One line: what this repository is and which product it belongs to.> Full tier. Owner: <name>. 600 words or fewer in the main repository, 300 elsewhere.
 
-Organisation rules for every agent session: [agent-operating-rules.md](https://github.com/vtpl1/software-development-guidelines/blob/<vX.Y.Z>/process/agent-operating-rules.md). Project rules: <link to the project's own operating rules, if any>. This file adds only what is specific to this repository; do not restate shared rules.
+Organisation rules for every agent session: `docs/process/agent-operating-rules.md` (copy at tag `<vX.Y.Z>`; never edit it). Project rules: <link to the project's own operating rules, if any>. This file adds only what is specific to this repository; do not restate shared rules.
 
 ## Commands
 

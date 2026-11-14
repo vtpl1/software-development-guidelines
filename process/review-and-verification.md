@@ -13,7 +13,7 @@ The verifier never fixes what it finds. Findings go to a new implementer session
 
 ## 2. What the human reviewer reads
 
-In this order, stopping when satisfied:
+The verification report is the review packet: the verdict, each requirement ID with its acceptance tests, the critical-area paths touched and the files suggested for the sample ([template](../templates/full/13-verification-report.md)). Read in this order, stopping when satisfied:
 
 1. The PR description and the brief: is this the task that was asked?
 2. The verifier report: are findings closed?
@@ -67,6 +67,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 
 ## 4. Verifier configuration
 
+- Started by automation, not by a person, when a PR opens or changes and its CI passes. A Fail verdict starts the next implementer round the same way, up to the rework limit ([work-items-and-briefs.md](work-items-and-briefs.md) §6).
 - Fresh session, no access to the implementer's conversation.
 - Different model family from the author for critical changes (§2.2).
 - Sees holdout **results** from CI (which tests passed or failed, by ID), never their source. Only the test author and the QA lead read holdout source.
@@ -87,6 +88,6 @@ A project with one human may run only with these controls:
 
 ## 6. Review turnaround
 
-- Human review starts within 1 working day of the verifier pass.
+- Human review starts within 4 working hours of the verifier pass. Each reviewer keeps two fixed review windows a day.
 - A PR open more than 5 working days is either merged, sent back with findings, or closed.
 - Review time is part of planning (see [full-process.md](full-process.md) P3).

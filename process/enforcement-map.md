@@ -51,6 +51,7 @@ Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl
 | PRC-31 | Briefs checked before Ready | [work-items-and-briefs.md](work-items-and-briefs.md) §2.1 | Review | Brief-check report on the brief's PR | — |
 | PRC-32 | Configuration changes evaluated on golden tasks | [agent-configuration.md](agent-configuration.md) §2 | Review | Evaluation result attached to the PR changing `agent-config.yaml` | — |
 | PRC-33 | Lint exceptions registered, complete and unexpired | [coding-standards.md](coding-standards.md) §2 | CI | `dev-process-tools suppressions` | ready |
+| PRC-34 | Repository conforms to its tier baseline | [source-control-and-release.md](source-control-and-release.md) §2.1 | Host, CI | Organisation rulesets apply branch protection and the `process` check; `dev-process-tools conformance` in `ci` and nightly across the organisation | build |
 
 Rules enforced only by review (PRC-31, PRC-32, and the judgement parts of PRC-09 and PRC-18) are known gaps. Each review is checked at the next retrospective.
 
@@ -91,6 +92,14 @@ PYTHONPATH=../dev-process-tools/src python -m dev_process_tools attribution --co
 
 Set-up and access for the private repository: its README.
 
+**New repositories** get this workflow, the hooks and the agent tool settings from the repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1); organisation rulesets make the `process` check required. `conformance` (PRC-34) checks that:
+
+- every baseline file is present;
+- the copy of the operating rules matches the pinned tag byte for byte;
+- `agent-config.yaml` validates (PRC-24);
+- `CODEOWNERS` covers the critical-area and denied paths;
+- each pinned organisation tag is at most one MINOR version behind the latest.
+
 ## 4. Shared tooling
 
 The tools are organisation assets, not project code. Plan:
@@ -98,7 +107,8 @@ The tools are organisation assets, not project code. Plan:
 1. **Done:** [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) holds the process checks, versioned and tagged like the coding guidelines; projects pin a tag in `agent-config.yaml`.
 2. **Done in v0.1.0:** the `ready` checks, rebuilt as a package that meets coding-guidelines v0.3.0, plus `suppressions` (PRC-33).
 3. Extract and generalise from VRTCX `tools/docs/`: `next_id.py` and `check_ids.py` (PRC-19), `check_concise.py` (PRC-22), `gen_index.py` and `install_hooks.py` (PRC-23), `lookup.py`, and `task.py` (task status from branches and PRs; extend it for PRC-26).
-4. Build the `build` items, in this order of value: PRC-24, PRC-02 and PRC-01, PRC-10, PRC-08, PRC-25, PRC-18 and PRC-30, PRC-29, PRC-09.
+4. Build the `build` items, in this order of value: PRC-34 with `init` and the template repositories, PRC-24, PRC-02 and PRC-01, PRC-10, PRC-08, PRC-25, PRC-18 and PRC-30, PRC-29, PRC-09.
 5. Provide reusable CI workflow definitions that call the tools, so a project adopts all checks with one pinned reference.
+6. Extend the task-status tool to report task flow time by stage ([metrics-and-improvement.md](metrics-and-improvement.md) §1), and add the automation that starts verifier and fix sessions ([review-and-verification.md](review-and-verification.md) §4).
 
 Owner: engineering lead of the process owner's team. The repository's README roadmap tracks steps 3 to 5.
