@@ -71,6 +71,7 @@ Write one note: what is blocked, why, the options, a recommendation and the effe
 ## 9. Never
 
 - Mark your own work verified, or claim a check passed without running it.
+- Sign, post or alter a CI status or attestation.
 - Invent IDs, figures, measurements, test results or citations.
 - Decide architecture in code. Propose an ADR instead.
 - Change a contract silently.

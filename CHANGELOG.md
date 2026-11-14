@@ -2,6 +2,13 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 1.0.0 (2026-11-14)
+
+MAJOR: loosens PRC-06.
+
+- PRC-06: CI may pass by an attested local run that the host verifies ([source-control-and-release.md](process/source-control-and-release.md) §3.1). Lite: non-critical changes. Full: by approved tailoring only. Critical changes still run CI on the host before merge.
+- Agent operating rules: agents never sign, post or alter a CI status or attestation.
+
 ## 0.2.0 (2026-11-14)
 
 MINOR: new and stricter rules.

@@ -46,6 +46,7 @@ Common tailoring:
 | Lite project adds a threat model | Lite project with internet exposure |
 | Full project skips the hardware or field gate | Pure cloud software |
 | Full project merges design notes into ADRs | Fewer than 20 decisions expected |
+| Full project uses attested local CI ([process/source-control-and-release.md](process/source-control-and-release.md) §3.1) for non-critical changes | The hosted CI queue is the slowest stage in task flow time ([process/metrics-and-improvement.md](process/metrics-and-improvement.md) §1) |
 | Full project with one human | Allowed only with the solo-owner controls in [process/review-and-verification.md](process/review-and-verification.md) §5, and an end date for the exception |
 
 ## 5. What each tier costs

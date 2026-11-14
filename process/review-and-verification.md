@@ -57,7 +57,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 | Rule | Lite | Full |
 |---|---|---|
 | PR required, no direct push to `main` | Must | Must |
-| CI green, enforced by branch protection | Must | Must |
+| CI green, enforced by branch protection; attested local CI where allowed ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
 | Verifier pass recorded on the PR | Must | Must |
 | Human approval | Critical changes (§2.1) | Every PR |
 | Approver is not the brief author | Must for critical changes | Must for critical changes |
