@@ -63,6 +63,22 @@ Shared CI logic is versioned in its own repository and pinned by each consumer.
 
 **CI time budget.** Agents iterate against CI, so its speed sets the pace of every task. Required PR checks should finish within 10 minutes at the 90th percentile, using dependency and build caches. A suite that cannot meet the budget may run on a PR only for the code the change affects, when that selection is part of the CI script (CA-10) and the full suite runs on every merge to `main`. A critical change always runs the full suite.
 
+### 3.1 Attested local CI
+
+The full CI script may run on the developer's machine instead of the CI host, so a change merges without waiting in a hosted queue. Allowed in Lite for non-critical changes; in Full only as tailoring the process owner approves ([../01-choosing-a-tier.md](../01-choosing-a-tier.md) §4).
+
+1. A human runs `dev-process-tools ci --merge --attest` inside the pinned dev container. On a pass it signs an attestation with the human's own key, holding the tree hash of the merge result, the container digest, the tools version and the result of each step, and posts it as the `local-ci` status of the PR's head commit.
+2. A required hosted job, under 1 minute, verifies the attestation: the signer is on the human allowlist, the tree hash matches the current merge result, the digest and tools version match the pins. The same job runs the fast process checks ([enforcement-map.md](enforcement-map.md) §3).
+3. Every merge to `main` runs the full CI script on the CI host. A failure opens a revert PR at once and records a finding against the signer.
+4. The CI host reruns the full script on a random 10 % of merged PRs. A result that differs from its attestation is an incident.
+
+Limits:
+
+- Only human keys sign. Agent identities have no signing key and no permission to set the `local-ci` status.
+- A critical change ([review-and-verification.md](review-and-verification.md) §2.1) runs the full script on the CI host before merge.
+- A new commit or a moved base invalidates the attestation.
+- Approval and verification rules are unchanged ([review-and-verification.md](review-and-verification.md) §3).
+
 ## 4. Versioning
 
 - Semantic versioning (`MAJOR.MINOR.PATCH`) for libraries, APIs, SDKs and contracts.

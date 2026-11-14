@@ -23,7 +23,7 @@ Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl
 | PRC-03 | Change only the brief's allowed paths | [agent-operating-rules.md](agent-operating-rules.md) §1 | CI | `dev-process-tools brief-paths` | ready |
 | PRC-04 | Agents never merge | [agent-operating-rules.md](agent-operating-rules.md) §3 | Host | Agent identities have no merge permission | setting |
 | PRC-05 | No direct push or force-push to `main`; no admin bypass | [source-control-and-release.md](source-control-and-release.md) §2 | Host | Branch protection, "include administrators" | setting |
-| PRC-06 | CI green before merge | [source-control-and-release.md](source-control-and-release.md) §2 | Host | Required status checks | setting |
+| PRC-06 | CI green before merge: hosted, or an attested local run the host verifies | [source-control-and-release.md](source-control-and-release.md) §2, §3.1 | Host, CI | Required status checks; `dev-process-tools attest-verify` for the `local-ci` status; full CI on `main` with automatic revert | setting; attestation: build |
 | PRC-07 | Human approval: every PR (Full), critical changes (Lite) | [review-and-verification.md](review-and-verification.md) §3 | Host | Required reviews; `CODEOWNERS` | setting |
 | PRC-08 | Critical areas mapped to paths | [review-and-verification.md](review-and-verification.md) §2.1 | CI | Every path in the project's CA list is covered by `CODEOWNERS` | build |
 | PRC-09 | Author never verifies; different family on critical changes | [roles-and-raci.md](roles-and-raci.md) §4 | Tool, Review | Ledger shows verifier session and family differ from author | build |
@@ -109,6 +109,7 @@ The tools are organisation assets, not project code. Plan:
 3. Extract and generalise from VRTCX `tools/docs/`: `next_id.py` and `check_ids.py` (PRC-19), `check_concise.py` (PRC-22), `gen_index.py` and `install_hooks.py` (PRC-23), `lookup.py`, and `task.py` (task status from branches and PRs; extend it for PRC-26).
 4. Build the `build` items, in this order of value: PRC-34 with `init` and the template repositories, PRC-24, PRC-02 and PRC-01, PRC-10, PRC-08, PRC-25, PRC-18 and PRC-30, PRC-29, PRC-09.
 5. Provide reusable CI workflow definitions that call the tools, so a project adopts all checks with one pinned reference.
-6. Extend the task-status tool to report task flow time by stage ([metrics-and-improvement.md](metrics-and-improvement.md) §1), and add the automation that starts verifier and fix sessions ([review-and-verification.md](review-and-verification.md) §4).
+6. Build attested local CI ([source-control-and-release.md](source-control-and-release.md) §3.1): `ci --attest`, `attest-verify`, the post-merge revert workflow and the 10 % rerun.
+7. Extend the task-status tool to report task flow time by stage ([metrics-and-improvement.md](metrics-and-improvement.md) §1), and add the automation that starts verifier and fix sessions ([review-and-verification.md](review-and-verification.md) §4).
 
 Owner: engineering lead of the process owner's team. The repository's README roadmap tracks steps 3 to 5.
