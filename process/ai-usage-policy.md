@@ -45,7 +45,7 @@ Run agents in a sandbox, container or dedicated machine where possible.
 
 ## 5. Human accountability
 
-- The person who merges a change is accountable for it, whoever wrote it.
+- The person who merges a change, or approves it for the merge agent, is accountable for it, whoever wrote it.
 - "The AI wrote it" is never a reason in an incident review. The question is which control should have caught it.
 
 ## 6. Attribution

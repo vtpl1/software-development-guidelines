@@ -31,7 +31,7 @@ permissions:
   allowed-commands: ["<ci script>", "git status", "git diff", "git commit", "git push"]
   denied-paths: [".github/", "agent-config.yaml", "CODEOWNERS", "<lint configs>", "<suppression files>"]
   network-allowlist: ["<package registry>", "<repository host>"]
-  merge: false
+  merge: false                  # true only for the merge-agent identity (source-control-and-release.md §2.3)
   deploy: false
 
 hooks:

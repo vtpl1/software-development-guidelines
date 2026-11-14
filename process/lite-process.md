@@ -51,7 +51,7 @@ Set up the repository before the first task:
 2. **Implement.** An implementer session works on a branch `impl/<task-id>-<slug>`, writes code and unit tests, runs CI locally, opens a PR. It never merges.
 3. **Verify.** A different session (a fresh context; another model family for critical changes) reads the brief and the requirements, not the implementer's notes. It writes or extends acceptance tests, runs everything and reviews the diff. It reports a verdict: pass, or a list of findings, most severe first.
 4. **Fix.** Findings go back to an implementer session. The verifier does not fix code. After 3 failed rounds the task stops and the owner rewrites or splits the brief ([work-items-and-briefs.md](work-items-and-briefs.md) §6).
-5. **Merge (C2).** The owner reads the PR summary, the verifier report, **the acceptance tests the verifier wrote** (do they test the one-pager's criteria with real assertions?) and the diff of any critical area (§6). This check of the tests is what stops the verifier from marking its own work. The owner merges when CI is green and the verifier passes.
+5. **Merge (C2).** The owner reads the PR summary, the verifier report, **the acceptance tests the verifier wrote** (do they test the one-pager's criteria with real assertions?) and the diff of any critical area (§6). This check of the tests is what stops the verifier from marking its own work. When CI is green and the verifier passes, the owner merges, or approves and the merge agent merges ([source-control-and-release.md](source-control-and-release.md) §2.3).
 
 ## 5. Checkpoint C2: Definition of Done for a merge
 

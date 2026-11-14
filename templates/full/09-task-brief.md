@@ -8,7 +8,7 @@
 | Role | analyst / architect / test author / implementer / verifier / security / performance / docs / release |
 | Branch | `<branch prefix>/WS<n>-<nnn>-<slug>` (prefixes: [roles-and-raci.md](../../process/roles-and-raci.md) §2) |
 | Repository and allowed paths | <repository: paths> |
-| Commit authority | none / commit to branch / commit and open PR (never merge) |
+| Commit authority | none / commit to branch / commit and open PR / open PR, merge agent merges after human approval |
 | Critical change | yes (CA-…) / no (if yes: controls of [review-and-verification.md](../../process/review-and-verification.md) §2.2) |
 | Model family constraint | <e.g. verifier must not be the author's family> |
 | Time box | <agent-days> |

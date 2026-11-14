@@ -20,7 +20,7 @@ Rules every AI agent session follows, in every project and tier. Each repository
 
 - Branch `<branch prefix>/<task-id>-<slug>` from `main` ([roles-and-raci.md](roles-and-raci.md) §2), short-lived.
 - Work in a separate worktree or clone per session when sessions run in parallel.
-- Commit and push only when the brief grants it. Never merge to `main`.
+- Commit and push only when the brief grants it. Never merge to `main`, except as the merge agent after human approval ([source-control-and-release.md](source-control-and-release.md) §2.3).
 - Run the repository's full local CI command before opening or updating a PR, and put its observed result in the hand-off.
 - Never force-push a shared branch, rewrite shared history or bypass hooks (`--no-verify`).
 - Commit messages: `<task-id>: <what changed>` in the imperative, with a body saying why when it is not obvious.

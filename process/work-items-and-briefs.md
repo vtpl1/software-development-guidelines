@@ -23,7 +23,7 @@ A good brief:
 - States the **goal** as an observable result.
 - Names the **inputs** by ID: requirements, decisions, contracts, standards sections. Not whole documents.
 - Lists **allowed paths**. Everything else is read-only.
-- Grants **commit authority**: none, commit to the branch, or open a PR. Never merge.
+- Grants **commit authority**: none, commit to the branch, open a PR, or open a PR and let the merge agent merge it after human approval ([source-control-and-release.md](source-control-and-release.md) §2.3).
 - Lists **documents to update**.
 - Says what is **out of scope**.
 - Ends with a **done checklist** a verifier can tick.
