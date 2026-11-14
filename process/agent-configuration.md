@@ -71,7 +71,8 @@ The engineering lead approves the result. Results are stored with the configurat
 - Every repository has a dev container (or an equivalent pinned toolchain definition) with an image pinned by digest. Agents run inside it; CI uses the same image.
 - Toolchains (compilers, runtimes, linters) are pinned to exact versions, read from one file per repository.
 - Dependencies are locked with hashes.
-- The CI script runs identically in the container locally and on the CI host ([source-control-and-release.md](source-control-and-release.md) §3).
+- The CI script runs identically in the container on developer machines and on the build machine ([source-control-and-release.md](source-control-and-release.md) §3).
+- The image is prebuilt with dependencies and build caches, so a session never waits for a container build.
 - An agent never installs tools outside the container. If a tool is missing, the container definition is changed by a separate task.
 - Network access from the container is limited to package registries and approved hosts ([ai-usage-policy.md](ai-usage-policy.md) §3).
 

@@ -84,11 +84,11 @@ Where RE-3 is clean room:
 
 ### 7.2 Oracle diff
 
-A required CI job builds the baseline and the candidate, runs the confirmed suite on both, and fails when a test result differs, except where a decision lists the test as `legacy-defect`.
+A step of `ci` builds the baseline and the candidate, runs the confirmed suite on both, and fails when a test result differs, except where a decision lists the test as `legacy-defect`.
 
 ### 7.3 Surface diff
 
-Where RE-1 is preserve, a required CI job regenerates the surface inventory from the candidate and fails on any difference from the baseline, including binary interface changes where the language has a binary interface. A difference is accepted only by a change request ([source-control-and-release.md](source-control-and-release.md) §7).
+Where RE-1 is preserve, a step of `ci` regenerates the surface inventory from the candidate and fails on any difference from the baseline, including binary interface changes where the language has a binary interface. A difference is accepted only by a change request ([source-control-and-release.md](source-control-and-release.md) §7).
 
 ### 7.4 Order
 

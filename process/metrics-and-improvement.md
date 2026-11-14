@@ -8,6 +8,7 @@ Measure the process so it gets lighter where it can and stricter where it must.
 |---|---|
 | Deployment frequency | Release tags or deploy log |
 | Lead time for change | First commit on a task branch to production |
+| Task flow time, by stage | Brief Ready to merged, split into waiting for claim, implementing, CI, verifying, rework, waiting for review and review; from branch, PR and CI events, by the task-status tool |
 | Change failure rate | Releases followed by a hotfix, rollback or S1/S2 incident |
 | Time to restore | Incident start to service restored |
 
@@ -31,7 +32,7 @@ Measure the process so it gets lighter where it can and stricter where it must.
 
 ## 3. Lite metrics
 
-Track four: lead time, change failure rate, verifier findings per PR, and rework rounds per task.
+Track five: lead time, task flow time by stage, change failure rate, verifier findings per PR, and rework rounds per task. The retrospective works first on the slowest stage.
 
 ## 4. Turning findings into rules
 

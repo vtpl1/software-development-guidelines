@@ -13,7 +13,7 @@ The verifier never fixes what it finds. Findings go to a new implementer session
 
 ## 2. What the human reviewer reads
 
-In this order, stopping when satisfied:
+The verification report is the review packet: the verdict, each requirement ID with its acceptance tests, the critical-area paths touched and the files suggested for the sample ([template](../templates/full/13-verification-report.md)). Read in this order, stopping when satisfied:
 
 1. The PR description and the brief: is this the task that was asked?
 2. The verifier report: are findings closed?
@@ -39,7 +39,7 @@ This is the **only** list of critical areas; every other document links here. A 
 | CA-10 | Infrastructure, deployment, CI configuration, branch protection, scanner and licence policy, agent configuration |
 | CA-11 | Public API, SDK and contract changes |
 
-Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository host requests the right approver automatically. A project may add areas in its `README.md`; it may not remove one.
+Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository host requests the right approver and the audit ([source-control-and-release.md](source-control-and-release.md) §3.2) checks the approval. A project may add areas in its `README.md`; it may not remove one.
 
 ### 2.2 Controls on critical changes
 
@@ -57,7 +57,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 | Rule | Lite | Full |
 |---|---|---|
 | PR required, no direct push to `main` | Must | Must |
-| CI green, enforced by branch protection | Must | Must |
+| CI green: a valid attested `process` status ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
 | Verifier pass recorded on the PR | Must | Must |
 | Human approval | Critical changes (§2.1) | Every PR |
 | Approver is not the brief author | Must for critical changes | Must for critical changes |
@@ -67,6 +67,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 
 ## 4. Verifier configuration
 
+- Started by automation on the build machine, not by a person, when a PR opens or changes and its `process` status passes. A Fail verdict starts the next implementer round the same way, up to the rework limit ([work-items-and-briefs.md](work-items-and-briefs.md) §6).
 - Fresh session, no access to the implementer's conversation.
 - Different model family from the author for critical changes (§2.2).
 - Sees holdout **results** from CI (which tests passed or failed, by ID), never their source. Only the test author and the QA lead read holdout source.
@@ -78,7 +79,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 
 A project with one human may run only with these controls:
 
-1. The repository host enforces branch protection and required checks. If the hosting plan does not allow it on private repositories, upgrade the plan before relying on agents to merge-ready work.
+1. Agent access and the daily audit run as in [source-control-and-release.md](source-control-and-release.md) §2.2 and §3.2, and the owner closes each audit incident within 2 working days.
 2. Every PR has a verifier report from a session of a different model family from the implementer.
 3. Critical changes wait 24 hours between the verifier pass and the owner's merge, and the owner reads the diff of the critical part.
 4. An external human (another team, a contractor, an advisor) reviews a sample of 10 % of merged PRs every month, and all critical ones, and records findings.
@@ -91,13 +92,13 @@ When no external human is available (controls 4 and 5), or only one model family
 
 1. The owner records a decision naming which of controls 2, 4 and 5 cannot be met, why, and the risk accepted. The end date of control 6 applies to it.
 2. Holdout tests run in CI on **every** PR, not only critical ones, and their source is unreadable by implementer and verifier sessions ([roles-and-raci.md](roles-and-raci.md) §4).
-3. For a re-engineering project, the oracle diff ([re-engineering.md](re-engineering.md) §7.2) is a required check on every PR.
+3. For a re-engineering project, the oracle diff ([re-engineering.md](re-engineering.md) §7.2) runs as a step of `ci` on every PR.
 4. Without a second family, the owner reads the whole critical diff line by line, as in [ai-usage-policy.md](ai-usage-policy.md) §4, and records it on the PR.
 5. Without an external reviewer, each gate's second signature is replaced by the gate's evidence pack, produced by tools only, and the owner's signature carries the line "single-signature gate, DEC-nnn". Every month a fresh verifier session re-verifies a 10 % sample of merged PRs, and the owner records its findings.
-6. Control 1 still holds: no exception exists while the repository host cannot enforce branch protection and required checks.
+6. Control 1 still holds: agent access and the daily audit ([source-control-and-release.md](source-control-and-release.md) §2.2, §3.2).
 
 ## 6. Review turnaround
 
-- Human review starts within 1 working day of the verifier pass.
+- Human review starts within 4 working hours of the verifier pass. Each reviewer keeps two fixed review windows a day.
 - A PR open more than 5 working days is either merged, sent back with findings, or closed.
 - Review time is part of planning (see [full-process.md](full-process.md) P3).

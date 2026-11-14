@@ -93,7 +93,7 @@ Design work done by an agent architect session ends in a [design note](../templa
 | Activity | Output |
 |---|---|
 | Split the work into workstreams (`WS1`, `WS2`, …) by component or capability | Build plan |
-| Break each workstream into tasks of 0.5 to 3 agent-days | Task briefs, see [work-items-and-briefs.md](work-items-and-briefs.md) |
+| Break each workstream into tasks sized by [work-items-and-briefs.md](work-items-and-briefs.md) §1 | Task briefs, see [work-items-and-briefs.md](work-items-and-briefs.md) |
 | Order the tasks by dependency; contract and test tasks first | Dependency list in the build plan |
 | Plan increments and the MVP cut line | Release plan with dates and what is cut if late |
 | Plan human review capacity | Reviewer hours per week per increment |

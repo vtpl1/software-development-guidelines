@@ -14,7 +14,7 @@ The ten rules that hold in every tier. A project may tailor anything else (see [
 
 5. **Evidence replaces line-by-line review; it does not replace human review.** Independent tests, verifier reports, scans and measurements carry the detail. A human still reviews and approves every merge in the Full tier, and every critical merge in the Lite tier.
 
-6. **Controls are enforced by tools, not by goodwill.** Branch protection, required checks and required approvals are switched on in the repository host. A rule that can be bypassed silently is treated as absent.
+6. **Controls are enforced by tools, not by goodwill.** Where the repository host can block an action (permissions, branch protection, required checks and approvals), it does. Where the hosting plan cannot, a daily audit detects the breach and raises an incident within one working day. A rule that can be bypassed silently is treated as absent.
 
 7. **Decisions are written down once.** Every decision that constrains later work has an ID, a date, an owner and a reason. It is changed only by a new decision that supersedes it.
 

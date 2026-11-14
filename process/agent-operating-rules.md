@@ -1,6 +1,6 @@
 # Agent operating rules
 
-Rules every AI agent session follows, in every project and tier. Each repository's `AGENTS.md` (or `CLAUDE.md`) links here and adds only repository-specific rules. If a rule and a brief disagree, the session stops and asks the owner (§8).
+Rules every AI agent session follows, in every project and tier. Each repository keeps a copy of this file at the pinned tag ([source-control-and-release.md](source-control-and-release.md) §2.1); its `AGENTS.md` links to that copy and adds only repository-specific rules. If a rule and a brief disagree, the session stops and asks the owner (§8).
 
 ## 1. One session, one task, one role
 
@@ -21,6 +21,7 @@ Rules every AI agent session follows, in every project and tier. Each repository
 - Branch `<branch prefix>/<task-id>-<slug>` from `main` ([roles-and-raci.md](roles-and-raci.md) §2), short-lived.
 - Work in a separate worktree or clone per session when sessions run in parallel.
 - Commit and push only when the brief grants it. Never merge to `main`.
+- Run the repository's full local CI command before opening or updating a PR, and put its observed result in the hand-off.
 - Never force-push a shared branch, rewrite shared history or bypass hooks (`--no-verify`).
 - Commit messages: `<task-id>: <what changed>` in the imperative, with a body saying why when it is not obvious.
 - **No AI attribution:** no `Co-Authored-By` trailer, no "generated with" text, and no tool or model names in commits, PR text, code or documents. Commit as the configured owner identity. Provenance goes to the ledger only ([ai-usage-policy.md](ai-usage-policy.md) §6).
@@ -70,6 +71,7 @@ Write one note: what is blocked, why, the options, a recommendation and the effe
 ## 9. Never
 
 - Mark your own work verified, or claim a check passed without running it.
+- Sign, post or alter a CI status or attestation.
 - Invent IDs, figures, measurements, test results or citations.
 - Decide architecture in code. Propose an ADR instead.
 - Change a contract silently.

@@ -8,7 +8,7 @@ How work is broken down, described for agents, claimed and handed off.
 |---|---|---|---|---|---|
 | Requirement | `R-01` (Lite), `FR-<AREA>-nnn` (Full) | One testable behaviour or quality | Product owner | Yes | Yes |
 | Workstream | `WS<n>` | One component or capability | Engineering lead | No | Yes |
-| Task | `T-nnn` (Lite), `WS<n>-<nnn>` (Full) | 0.5 to 3 agent-days | Engineering lead or owner | Yes | Yes |
+| Task | `T-nnn` (Lite), `WS<n>-<nnn>` (Full) | 0.5 to 1 agent-day; up to 3 with the reason in the brief | Engineering lead or owner | Yes | Yes |
 | Spike | `SP-<n>` | 10 working days or fewer, throwaway | Anyone, owner approves | Yes | Yes |
 | Defect | Issue number | — | Anyone | Yes | Yes |
 
@@ -30,6 +30,8 @@ A good brief:
 - Fits in 400 words, excluding the header table.
 
 A bad brief says "improve", "clean up" or "make it work"; names no requirement; or lets a session change anything.
+
+An agent session may draft briefs from requirement IDs. The human named as brief author owns each one, and the brief check (§2.1) applies unchanged. All briefs of one increment or release may go to Ready in one PR.
 
 ### 2.1 Brief check (before Ready)
 

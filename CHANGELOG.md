@@ -2,11 +2,41 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
-## 0.2.0 (2026-10-10)
+## 2.0.0 (2026-11-14)
+
+MAJOR: loosens the solo-owner exception.
 
 - New: [process/re-engineering.md](process/re-engineering.md), rebuilding an existing system: inception decisions RE-1 to RE-6, reverse specification with `legacy:` sources, oracle confirmation (new step P1b, added to G1), clean room, oracle diff, surface diff, cut-over. New rules: MINOR.
-- Loosened: [process/review-and-verification.md](process/review-and-verification.md) §5.1 lets a solo owner run without an external reviewer or a second model family, replacing them with holdouts on every PR, the oracle diff, owner line-by-line reading and single-signature gates recorded by decision. Loosening is MAJOR under the README; while the version is below 1.0.0 the MINOR number carries it.
+- Loosened: [process/review-and-verification.md](process/review-and-verification.md) §5.1 lets a solo owner run without an external reviewer or a second model family, replacing them with holdouts on every PR, the oracle diff, owner line-by-line reading and single-signature gates recorded by decision.
+- §5.1 aligned with 1.0.0: control 1 is now agent access and the daily audit, and the oracle diff runs as a `ci` step.
 - Linked from full-process.md P1, 01-choosing-a-tier.md §4 and the README document map.
+
+## 1.0.0 (2026-11-14)
+
+MAJOR: loosens PRC-06 and principle 6; no hosted CI or branch protection.
+
+- PRC-06: CI passes by an attested run on the author's machine, verified by whoever merges ([source-control-and-release.md](process/source-control-and-release.md) §3.1). A build machine reruns `main` and opens a revert on failure. A critical change also needs the second approver's own attested run.
+- No branch protection on the hosting plan: principle 6 accepts detection when the host cannot block. A daily audit ([source-control-and-release.md](process/source-control-and-release.md) §3.2) enforces PRC-05, PRC-06, PRC-07, PRC-15, PRC-27 and PRC-34; agents work from forks without write access (§2.2) for PRC-04.
+- No GitHub Actions: this repository's workflow is removed; repositories get the checks as git hooks and the `ci` command.
+- Agent operating rules: agents never sign, post or alter a CI status or attestation.
+
+## 0.2.0 (2026-11-14)
+
+MINOR: new and stricter rules.
+
+- New PRC-34: every repository conforms to its tier baseline ([source-control-and-release.md](process/source-control-and-release.md) §2.1), created from a template repository or `init`, enforced by organisation rulesets and `conformance`.
+- Each repository keeps a copy of the operating rules at the pinned tag; `AGENTS.md` templates link to it. New templates: `CLAUDE.md` and `.claude/settings.json` (attribution off, denied paths and commands).
+- Speed: task flow time by stage; verifier and fix rounds started by automation; full local CI before a PR; CI time budget of 10 minutes; agent-drafted briefs approved in one PR; verification report as review packet; review starts within 4 working hours; tasks default to 0.5 to 1 agent-day; prebuilt dev container.
+- Size limits: a rule enforced by a check costs one line in always-loaded files.
+
+## 0.1.2 (2026-11-14)
+
+PATCH: fixes only; no rule changes.
+
+- `roles-and-raci.md`: the `arch` branch prefix moves from the human Architect row to the agent Architect row.
+- `lite-process.md` §4 links to the one task-size rule ([work-items-and-briefs.md](process/work-items-and-briefs.md) §1) instead of stating a different range.
+- `enforcement-map.md` §2: PRC-32 listed before PRC-33.
+- `AGENTS.md`: no restated shared rules; says where briefs live and how to clone the checks.
 
 ## 0.1.1 (2026-10-10)
 
