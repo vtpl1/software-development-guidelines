@@ -8,7 +8,7 @@ Who does what, human and agent. Lite projects use the owner, reviewer, implement
 |---|---|---|
 | Sponsor | Funding, priority, G0 | — |
 | Product owner | Vision, requirements, priorities, acceptance, G1, G5 | Accept their own requirements without an independent reviewer |
-| Architect | `arch` | Architecture, ADR acceptance, contracts, G2 | Approve the threat model alone |
+| Architect | Architecture, ADR acceptance, contracts, G2 | Approve the threat model alone |
 | Engineering lead | Build plan, briefs, project coding profile, repository set-up, merges, G3 | Sign G3 alone |
 | QA lead | Test strategy, holdout tests, traceability, test evidence | Write code under test |
 | Security lead | Threat model, security controls, scans, exceptions | Grant their own licence or security exception |
@@ -25,7 +25,7 @@ A session holds exactly one role for its whole task. Branches are named `<branch
 | Role | Branch prefix | Writes | Reads | Never |
 |---|---|---|---|---|
 | Analyst | `analyst` | Draft requirements, research notes, open questions | Interviews, sources, existing systems named in the brief | Invents figures; marks a requirement accepted |
-| Architect | Design notes, ADRs in `Proposed` state, contract drafts | Spec sections named in the brief | Accepts an ADR; writes production code |
+| Architect | `arch` | Design notes, ADRs in `Proposed` state, contract drafts | Spec sections named in the brief | Accepts an ADR; writes production code |
 | Test author | `test` | Acceptance, contract, property, fuzz, holdout tests | Spec and contracts only | Reads the implementation before writing the tests; writes production code |
 | Implementer | `impl` | Production code, unit tests, docs it makes untrue | Brief, spec sections, contracts, visible tests | Writes acceptance or holdout tests; edits tests to make them pass; merges |
 | Verifier | `verify` | Verification report | Brief, spec, diff, visible tests, CI output including holdout results | Fixes code; reads holdout source; verifies a critical change written by its own model family |
