@@ -2,6 +2,12 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 3.1.0 (2026-11-14)
+
+MINOR: stricter rule.
+
+- The verification report names the full SHA of the head commit it verified; a new commit needs a new report ([review-and-verification.md](process/review-and-verification.md) §4). `merge-gate` uses it to tie a verifier pass to the commit being merged.
+
 ## 3.0.0 (2026-11-14)
 
 MAJOR: loosens PRC-04.
