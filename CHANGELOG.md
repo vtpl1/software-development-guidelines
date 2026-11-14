@@ -2,6 +2,15 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 2.0.0 (2026-11-14)
+
+MAJOR: loosens the solo-owner exception.
+
+- New: [process/re-engineering.md](process/re-engineering.md), rebuilding an existing system: inception decisions RE-1 to RE-6, reverse specification with `legacy:` sources, oracle confirmation (new step P1b, added to G1), clean room, oracle diff, surface diff, cut-over. New rules: MINOR.
+- Loosened: [process/review-and-verification.md](process/review-and-verification.md) §5.1 lets a solo owner run without an external reviewer or a second model family, replacing them with holdouts on every PR, the oracle diff, owner line-by-line reading and single-signature gates recorded by decision.
+- §5.1 aligned with 1.0.0: control 1 is now agent access and the daily audit, and the oracle diff runs as a `ci` step.
+- Linked from full-process.md P1, 01-choosing-a-tier.md §4 and the README document map.
+
 ## 1.0.0 (2026-11-14)
 
 MAJOR: loosens PRC-06 and principle 6; no hosted CI or branch protection.

@@ -4,7 +4,7 @@ How this organisation builds software when AI agent sessions write most of the c
 
 | Item | Value |
 |---|---|
-| Version | 1.0.0 (2026-11-14), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
+| Version | 2.0.0 (2026-11-14), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
 | Owner | Head of Engineering (process owner) |
 | Applies to | Every software project, product and internal tool |
 | Companion repositories | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) (how code is written), [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) (checks that enforce these rules) |
@@ -31,6 +31,7 @@ How this organisation builds software when AI agent sessions write most of the c
 | [process/agent-configuration.md](process/agent-configuration.md) | Pinned agent configuration, golden-task evaluation, reproducible environments | Both |
 | [process/enforcement-map.md](process/enforcement-map.md) | Process rule IDs (`PRC-`) and what enforces each; shared tooling plan | Both |
 | [process/onboarding.md](process/onboarding.md) | First week; writing briefs; reviewing evidence; who may sign | Both |
+| [process/re-engineering.md](process/re-engineering.md) | Rebuilding an existing system: reverse specification, oracle confirmation, clean room, cut-over | Both |
 | [process/roles-and-raci.md](process/roles-and-raci.md) | Human and agent roles, RACI, separation of duties | Both (Lite uses a subset) |
 | [process/agent-operating-rules.md](process/agent-operating-rules.md) | Rules every AI agent session follows | Both |
 | [process/work-items-and-briefs.md](process/work-items-and-briefs.md) | Work breakdown, task briefs, claim, hand-off | Both |
