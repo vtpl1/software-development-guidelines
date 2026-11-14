@@ -48,7 +48,7 @@ Set up the repository before the first task:
 
 ## 4. Build loop (one task)
 
-1. **Brief.** The owner writes a [Lite task brief](../templates/lite/task-brief.md): goal, requirements covered, files allowed, done checklist. One task is 0.5 to 2 agent-days.
+1. **Brief.** The owner writes a [Lite task brief](../templates/lite/task-brief.md): goal, requirements covered, files allowed, done checklist. Task size: [work-items-and-briefs.md](work-items-and-briefs.md) §1.
 2. **Implement.** An implementer session works on a branch `impl/<task-id>-<slug>`, writes code and unit tests, runs CI locally, opens a PR. It never merges.
 3. **Verify.** A different session (a fresh context; another model family for critical changes) reads the brief and the requirements, not the implementer's notes. It writes or extends acceptance tests, runs everything and reviews the diff. It reports a verdict: pass, or a list of findings, most severe first.
 4. **Fix.** Findings go back to an implementer session. The verifier does not fix code. After 3 failed rounds the task stops and the owner rewrites or splits the brief ([work-items-and-briefs.md](work-items-and-briefs.md) §6).

@@ -2,6 +2,15 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 0.1.2 (2026-11-14)
+
+PATCH: fixes only; no rule changes.
+
+- `roles-and-raci.md`: the `arch` branch prefix moves from the human Architect row to the agent Architect row.
+- `lite-process.md` §4 links to the one task-size rule ([work-items-and-briefs.md](process/work-items-and-briefs.md) §1) instead of stating a different range.
+- `enforcement-map.md` §2: PRC-32 listed before PRC-33.
+- `AGENTS.md`: no restated shared rules; says where briefs live and how to clone the checks.
+
 ## 0.1.1 (2026-10-10)
 
 - CI and the enforcement map pin vtpl1/dev-process-tools v0.2.0 (links check skips code examples; new `ci` command).

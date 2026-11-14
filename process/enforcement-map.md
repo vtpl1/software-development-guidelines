@@ -49,8 +49,8 @@ Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl
 | PRC-29 | Brief within load budget | [../specification/document-size-limits.md](../specification/document-size-limits.md) §2.3 | Tool | Sum index token counts of the brief's inputs | build |
 | PRC-30 | Hand-off note present | [work-items-and-briefs.md](work-items-and-briefs.md) §8 | CI | PR body sections non-empty | build |
 | PRC-31 | Briefs checked before Ready | [work-items-and-briefs.md](work-items-and-briefs.md) §2.1 | Review | Brief-check report on the brief's PR | — |
-| PRC-33 | Lint exceptions registered, complete and unexpired | [coding-standards.md](coding-standards.md) §2 | CI | `dev-process-tools suppressions` | ready |
 | PRC-32 | Configuration changes evaluated on golden tasks | [agent-configuration.md](agent-configuration.md) §2 | Review | Evaluation result attached to the PR changing `agent-config.yaml` | — |
+| PRC-33 | Lint exceptions registered, complete and unexpired | [coding-standards.md](coding-standards.md) §2 | CI | `dev-process-tools suppressions` | ready |
 
 Rules enforced only by review (PRC-31, PRC-32, and the judgement parts of PRC-09 and PRC-18) are known gaps. Each review is checked at the next retrospective.
 
