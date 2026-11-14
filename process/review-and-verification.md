@@ -39,7 +39,7 @@ This is the **only** list of critical areas; every other document links here. A 
 | CA-10 | Infrastructure, deployment, CI configuration, branch protection, scanner and licence policy, agent configuration |
 | CA-11 | Public API, SDK and contract changes |
 
-Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository host requests the right approver automatically. A project may add areas in its `README.md`; it may not remove one.
+Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository host requests the right approver and the audit ([source-control-and-release.md](source-control-and-release.md) §3.2) checks the approval. A project may add areas in its `README.md`; it may not remove one.
 
 ### 2.2 Controls on critical changes
 
@@ -57,7 +57,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 | Rule | Lite | Full |
 |---|---|---|
 | PR required, no direct push to `main` | Must | Must |
-| CI green: the attested `process` status, required by branch protection ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
+| CI green: a valid attested `process` status ([source-control-and-release.md](source-control-and-release.md) §3.1) | Must | Must |
 | Verifier pass recorded on the PR | Must | Must |
 | Human approval | Critical changes (§2.1) | Every PR |
 | Approver is not the brief author | Must for critical changes | Must for critical changes |
@@ -79,7 +79,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 
 A project with one human may run only with these controls:
 
-1. The repository host enforces branch protection and required checks. If the hosting plan does not allow it on private repositories, upgrade the plan before relying on agents to merge-ready work.
+1. Agent access and the daily audit run as in [source-control-and-release.md](source-control-and-release.md) §2.2 and §3.2, and the owner closes each audit incident within 2 working days.
 2. Every PR has a verifier report from a session of a different model family from the implementer.
 3. Critical changes wait 24 hours between the verifier pass and the owner's merge, and the owner reads the diff of the critical part.
 4. An external human (another team, a contractor, an advisor) reviews a sample of 10 % of merged PRs every month, and all critical ones, and records findings.
