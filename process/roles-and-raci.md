@@ -32,6 +32,7 @@ A session holds exactly one role for its whole task. Branches are named `<branch
 | Security | `sec` | Security review report, threat-model delta | Diff, threat model, scan results | Edits scanner configuration or allowlists |
 | Performance | `perf` | Benchmarks, profile reports | Code, budgets | Changes the budget to pass |
 | Docs | `docs` | User and operator documentation | Spec, code, release notes | Invents IDs or behaviour |
+| Merge agent | — | Merge commits | PR approvals, attestation, verifier report | Writes, verifies or approves code; merges without the checks of [source-control-and-release.md](source-control-and-release.md) §2.3 |
 | Release | `rel` | Release notes, changelog, release candidate build | Merged history, checklist | Signs a release; edits code |
 
 ## 3. RACI for key activities (Full)

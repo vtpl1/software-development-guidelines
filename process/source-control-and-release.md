@@ -67,14 +67,25 @@ Shared CI logic is versioned in its own repository and pinned by each consumer.
 
 ### 2.2 Agent access
 
-Agent identities have read access to the organisation repository and work in a fork. Their tokens can push to the fork and open a PR, and nothing else: no write access to the organisation repository, no merge, no settings, no commit status. A human merges.
+Agent identities have read access to the organisation repository and work in a fork. Their tokens can push to the fork and open a PR, and nothing else: no write access to the organisation repository, no merge, no settings, no commit status. Only the merge agent (§2.3) merges.
+
+### 2.3 Merge by an agent
+
+A human, or the merge agent on a human's approval, merges a PR. The merge agent is one dedicated agent identity per organisation with write access to merge and nothing else; it never writes, verifies or approves code. Before merging it checks, and stops and asks the owner if any check fails:
+
+1. A human has approved the PR in the repository host after its last commit. This approval is required even where §3 of [review-and-verification.md](review-and-verification.md) needs none; the approver is accountable for the merge ([ai-usage-policy.md](ai-usage-policy.md) §5).
+2. The approver is not the PR author's identity, and every approval that [review-and-verification.md](review-and-verification.md) §3 requires is present.
+3. `dev-process-tools attest-verify` passes (§3.1), and a verifier Pass is recorded on the PR.
+4. The PR is up to date with its base, and the brief grants merge after approval.
+
+The merge commit body names the approver and the attestation. The audit (§3.2) checks every merge made by the merge agent against this list.
 
 ### 3.1 Local CI and attestation
 
 No hosted CI runner is used. The CI script runs on the author's machine, and the repository host trusts its result only through a signed attestation.
 
 1. The human who owns the change runs `dev-process-tools ci --merge --attest` inside the pinned dev container before opening or updating a PR. On a pass it signs an attestation with that human's own key, holding the tree hash of the merge result, the container digest, the tools version and the result of each step. It posts the attestation as the `process` status of the PR's head commit.
-2. Whoever merges first runs `dev-process-tools attest-verify`: the signer is on the human allowlist, the tree hash matches the current merge result, and the digest and tools version match the pins.
+2. Whoever merges, human or merge agent (§2.3), first runs `dev-process-tools attest-verify`: the signer is on the human allowlist, the tree hash matches the current merge result, and the digest and tools version match the pins.
 3. A scheduled job on an organisation build machine runs the full CI script on `main` after each merge, and nightly. A failure opens a revert PR at once and records a finding against the signer.
 4. The build machine reruns the full script on a random 10 % of merged PRs. A result that differs from its attestation is an incident.
 
@@ -90,7 +101,7 @@ Limits:
 A scheduled job on the build machine audits every repository each working day, and opens an incident issue assigned to the owner for each breach:
 
 - every first-parent commit on `main` came from a merged PR, and the last audited head is still an ancestor (no direct push or force-push);
-- every merged PR had a valid attestation (§3.1), was merged by a human, and had the approvals of §2 after its last commit;
+- every merged PR had a valid attestation (§3.1), was merged by a human or by the merge agent under §2.3, and had the approvals of §2 after its last commit;
 - commits are signed (Full);
 - a secret scan of every commit new since the last audit;
 - the repository baseline conforms (§2.1);

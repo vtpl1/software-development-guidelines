@@ -2,6 +2,13 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 3.0.0 (2026-11-14)
+
+MAJOR: loosens PRC-04.
+
+- PRC-04: agents may merge through one merge-agent identity, after a human approves the PR following its last commit, with attestation, verifier pass and every required approval checked ([source-control-and-release.md](process/source-control-and-release.md) §2.3). Lite non-critical PRs need that human approval too when the merge agent merges. The approver is accountable.
+- Briefs gain the commit authority "open PR, merge agent merges after human approval"; the merge agent is added to the agent roles.
+
 ## 2.0.0 (2026-11-14)
 
 MAJOR: loosens the solo-owner exception.

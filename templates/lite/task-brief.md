@@ -7,7 +7,7 @@
 | Role | implementer / verifier |
 | Branch | `impl/T-<nnn>-<slug>` or `verify/T-<nnn>-<slug>` |
 | Allowed paths | <the only paths that may change> |
-| Commit authority | none / commit to branch / commit and open PR (never merge) |
+| Commit authority | none / commit to branch / commit and open PR / open PR, merge agent merges after human approval |
 | Time box | <hours or agent-days> |
 | Token budget | <tokens or cost> |
 | Depends on | <task IDs or None> |

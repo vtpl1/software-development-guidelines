@@ -24,7 +24,7 @@ Organisation rules for every agent session: `docs/process/agent-operating-rules.
 ## Repository rules
 
 - Start from a brief in `docs/briefs/`. Change only its allowed paths.
-- Branch `impl/T-<nnn>-<slug>` or `verify/T-<nnn>-<slug>`; open a PR; never merge.
+- Branch `impl/T-<nnn>-<slug>` or `verify/T-<nnn>-<slug>`; open a PR. Only the merge agent merges, after human approval.
 - Agent configuration: `agent-config.yaml`; never edit it.
 - Coding guidelines: [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) at tag `<vX.Y.Z>`.
 - Run `<test command>` and `<lint command>` before opening a PR.
