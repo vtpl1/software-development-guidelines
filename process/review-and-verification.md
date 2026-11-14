@@ -72,7 +72,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 - Fresh session, no access to the implementer's conversation.
 - Different model family from the author for critical changes (§2.2).
 - Sees holdout **results** from CI (which tests passed or failed, by ID), never their source. Only the test author and the QA lead read holdout source.
-- Its report fits 250 words; detail goes in PR comments at the line.
+- Its report names the full SHA of the head commit it verified; a new commit needs a new report. It fits 250 words; detail goes in PR comments at the line.
 - Its verdict is one of: **Pass**, **Pass with minor findings** (no fix needed to merge), **Fail**.
 - A verifier that finds nothing on a large diff is itself checked: the reviewer reads more of the diff.
 

@@ -7,6 +7,7 @@
 | Item | Value |
 |---|---|
 | Brief | |
+| Head commit verified | <full 40-character SHA> |
 | Verification round | 1 / 2 / 3 (limit: [work-items-and-briefs.md](../../process/work-items-and-briefs.md) §6) |
 | Different-family verification (critical change) | yes / no / not required (families recorded in the ledger only) |
 | Requirements checked | FR-…, NFR-… |
