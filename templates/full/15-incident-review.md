@@ -1,6 +1,6 @@
 # Incident review: <INC-nnn> <short title>
 
-> Blameless review within 5 working days for severity 1 and 2 ([full-process.md](../../process/full-process.md) P7). Lite: the five-line note of [lite-process.md](../../process/lite-process.md) §8 is enough. The question is never "who" but "which control should have caught it".
+> Blameless review within 5 working days for severity 1 and 2 (full-process.md P7). Lite: the five-line note of lite-process.md §8 is enough. The question is never "who" but "which control should have caught it". Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|
@@ -34,7 +34,7 @@
 
 ## Finding tags
 
-Category, rule ID and cause, as in [metrics-and-improvement.md](../../process/metrics-and-improvement.md) §4.
+Category, rule ID and cause, as in metrics-and-improvement.md §4.
 
 ## Actions
 

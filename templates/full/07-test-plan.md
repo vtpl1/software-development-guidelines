@@ -1,6 +1,6 @@
 # <Product>: Test strategy and plan
 
-> Artefact A10. Owner: QA lead. Org rules: [testing-and-quality-gates.md](../../process/testing-and-quality-gates.md). This document records project-specific choices only.
+> Artefact A10. Owner: QA lead. Org rules: testing-and-quality-gates.md. This document records project-specific choices only. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 ## 1. Scope
 

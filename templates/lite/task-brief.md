@@ -1,6 +1,6 @@
 # T-<nnn>: <short title>
 
-> Lite task brief. Fill every field. 400 words or fewer. Rules: [work-items-and-briefs.md](../../process/work-items-and-briefs.md).
+> Lite task brief. Fill every field. 400 words or fewer. Rules: work-items-and-briefs.md. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Field | Value |
 |---|---|
@@ -11,7 +11,7 @@
 | Time box | <hours or agent-days> |
 | Token budget | <tokens or cost> |
 | Depends on | <task IDs or None> |
-| Critical change ([critical areas](../../process/review-and-verification.md) §2.1) | yes (CA-…) / no |
+| Critical change (critical areas: review-and-verification.md §2.1) | yes (CA-…) / no |
 
 ## Goal
 

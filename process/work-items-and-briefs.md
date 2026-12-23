@@ -70,7 +70,7 @@ Draft ──► Ready ──► Claimed ──► In review ──► Verified �
 | Claimed | A session is working on it | Task branch exists |
 | In review | PR open | PR |
 | Verified | Verifier passed | Verifier report on the PR |
-| Merged | Human merged | PR merged |
+| Merged | A human merged, or the merge agent after human approval ([source-control-and-release.md](source-control-and-release.md) §2.3) | PR merged |
 | Blocked | Waiting on the owner | Escalation note on the PR or issue |
 
 Derive status from branches and PRs with a script where possible. Do not keep a separate hand-edited status board: it drifts.

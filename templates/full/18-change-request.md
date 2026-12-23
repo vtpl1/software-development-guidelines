@@ -1,6 +1,6 @@
 # Change request: CR-<nnn> <short title>
 
-> A change to baselined scope (after G1). Product owner approves. The specification is updated first, then briefs ([source-control-and-release.md](../../process/source-control-and-release.md) §7).
+> A change to baselined scope (after G1). Product owner approves. The specification is updated first, then briefs (source-control-and-release.md §7). Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|

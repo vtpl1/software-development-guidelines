@@ -1,6 +1,6 @@
 # Release checklist: <product> <version>
 
-> Artefact A15, gate G4. Copy into the release issue. Process: [source-control-and-release.md](../../process/source-control-and-release.md) §5.
+> Artefact A15, gate G4. Copy into the release issue. Process: source-control-and-release.md §5. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|

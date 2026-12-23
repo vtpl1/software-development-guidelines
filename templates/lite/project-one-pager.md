@@ -1,6 +1,6 @@
 # <Project name>
 
-> Lite project one-pager: the whole specification and plan. Process: [lite-process.md](../../process/lite-process.md). Requirement rules: [spec-writing-guide.md](../../specification/spec-writing-guide.md) §8. Keep it to about two pages.
+> Lite project one-pager: the whole specification and plan. Process: lite-process.md. Requirement rules: spec-writing-guide.md §8. Keep it to about two pages. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|

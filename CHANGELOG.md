@@ -2,6 +2,15 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 3.1.1 (2026-12-23)
+
+PATCH: fixes only; no rule changes.
+
+- Files that are copied into projects (`agent-operating-rules.md`, templates) name documents and sections as plain text, because relative links broke there and failed the `links` check.
+- `ai-usage-policy.md` §3, `security-and-provenance.md` §6, `work-items-and-briefs.md` §3 and `roles-and-raci.md` §3 name the merge-agent exception that PRC-04 has allowed since 3.0.0.
+- `enforcement-map.md` §3 and `review-and-verification.md` §3 no longer assume branch protection.
+- `coding-standards.md` §1 and the README list the Rust and data-safety rules of coding-guidelines v1.0.0.
+
 ## 3.1.0 (2026-11-14)
 
 MINOR: stricter rule.

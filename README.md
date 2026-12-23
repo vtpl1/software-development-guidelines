@@ -4,7 +4,7 @@ How this organisation builds software when AI agent sessions write most of the c
 
 | Item | Value |
 |---|---|
-| Version | 3.1.0 (2026-11-14), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
+| Version | 3.1.1 (2026-12-23), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
 | Owner | Head of Engineering (process owner) |
 | Applies to | Every software project, product and internal tool |
 | Companion repositories | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) (how code is written), [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) (checks that enforce these rules) |
@@ -54,7 +54,7 @@ How this organisation builds software when AI agent sessions write most of the c
 
 | Standard | Where | How projects use it |
 |---|---|---|
-| Coding guidelines and baseline lint configurations (Go, C++, TypeScript, Python, shell, Protobuf, secure coding, observability) | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) | Pin a release tag; copy or extend the baseline configurations, tightening and never loosening; project-only rules go in a project profile citing the rule ID they extend. See [process/coding-standards.md](process/coding-standards.md) |
+| Coding guidelines and baseline lint configurations (Go, Rust, C++, TypeScript, Python, shell, Protobuf, secure coding, observability, data safety) | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) | Pin a release tag; copy or extend the baseline configurations, tightening and never loosening; project-only rules go in a project profile citing the rule ID they extend. See [process/coding-standards.md](process/coding-standards.md) |
 
 These guidelines define the process; the coding guidelines define how code is written. Neither repeats the other.
 

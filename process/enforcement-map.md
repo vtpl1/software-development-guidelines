@@ -58,7 +58,7 @@ Rules enforced only by review (PRC-31, PRC-32, and the judgement parts of PRC-09
 
 ## 3. Wiring in a repository
 
-No hosted CI runner is used ([source-control-and-release.md](source-control-and-release.md) §3.1). Branch protection requires the `process` status; the `ci` command of [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools), at the tag `agent-config.yaml` pins, produces it. `ci` runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`, and prints one PASS, FAIL or SKIP line per step. `--merge` checks the merge of the PR into its base in a temporary worktree:
+No hosted CI runner is used ([source-control-and-release.md](source-control-and-release.md) §3.1). Whoever merges checks the `process` status first; the `ci` command of [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools), at the tag `agent-config.yaml` pins, produces it. `ci` runs `attribution` (commits and PR text), `brief-paths` (brief found from the branch name), `test-weakening` (skipped with the human label `test-change-approved`), `size`, `links` and `suppressions`, and prints one PASS, FAIL or SKIP line per step. `--merge` checks the merge of the PR into its base in a temporary worktree:
 
 ```sh
 export PYTHONPATH=../dev-process-tools/src
@@ -77,7 +77,7 @@ Install the commit-msg hook once per clone:
 PYTHONPATH=../dev-process-tools/src python -m dev_process_tools attribution --commit-msg "$1"
 ```
 
-Set-up and access for the private repository: its README.
+Set-up: its README.
 
 **New repositories** get the hooks and the agent tool settings from the repository baseline ([source-control-and-release.md](source-control-and-release.md) §2.1). `conformance` (PRC-34) checks that:
 

@@ -1,6 +1,6 @@
 # Verification report: <task ID>, PR #<n>
 
-> Posted as a PR comment by the verifier session. 250 words or fewer; line-level detail goes in PR review comments.
+> Posted as a PR comment by the verifier session. 250 words or fewer; line-level detail goes in PR review comments. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 **Verdict:** Pass / Pass with minor findings / Fail
 
@@ -8,7 +8,7 @@
 |---|---|
 | Brief | |
 | Head commit verified | <full 40-character SHA> |
-| Verification round | 1 / 2 / 3 (limit: [work-items-and-briefs.md](../../process/work-items-and-briefs.md) §6) |
+| Verification round | 1 / 2 / 3 (limit: work-items-and-briefs.md §6) |
 | Different-family verification (critical change) | yes / no / not required (families recorded in the ledger only) |
 | Requirements checked | FR-…, NFR-… |
 
@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | High | | | | | | |
 
-Category, rule ID and cause tags: [metrics-and-improvement.md](../../process/metrics-and-improvement.md) §4.
+Category, rule ID and cause tags: metrics-and-improvement.md §4.
 
 ## Coverage of the brief
 
