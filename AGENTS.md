@@ -6,7 +6,7 @@ Rules for every agent session: [process/agent-operating-rules.md](process/agent-
 
 ## Commands
 
-Checks come from [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) at tag `v0.2.0`, cloned next to this repository. No hosted CI runs: paste the `ci --merge` output into the PR's "How it was tested".
+Checks come from [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) at tag `v0.5.1`, cloned next to this repository. No hosted CI runs: paste the `ci --merge` output into the PR's "How it was tested".
 
 ```sh
 gh repo clone vtpl1/dev-process-tools ../dev-process-tools -- --branch <tag>   # once
