@@ -7,9 +7,10 @@ How code is written is defined in the organisation coding guidelines repository,
 | Area | Rule prefix |
 |---|---|
 | Common principles, general rules, suppressions, review rubric | `P-`, `GEN-` |
-| Go, C++, TypeScript, Python, shell, Protobuf | `GO-`, `CPP-`, `TS-`, `PY-`, `SH-`, `PB-` |
+| Go, Rust, C++, TypeScript, Python, shell, Protobuf | `GO-`, `RS-`, `CPP-`, `TS-`, `PY-`, `SH-`, `PB-` |
 | Secure coding, every language | `SEC-` |
 | Observability (logs, metrics, traces, health) | `OBS-` |
+| Data safety (code that deletes, overwrites, prunes or evicts data), every language | `DATA-` |
 | Baseline lint and format configurations, `.editorconfig`, `.gitattributes` | `configs/` |
 
 Rule IDs follow `<PREFIX>-<SECTION>-<N>` (for example `GO-PRE-3`) and are never reused.

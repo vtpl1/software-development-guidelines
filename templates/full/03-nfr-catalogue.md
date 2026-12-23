@@ -1,6 +1,6 @@
 # <Product>: Non-functional requirements
 
-> Artefact A3. Every NFR has statement, metric, target, condition and measurement ([spec-writing-guide.md](../../specification/spec-writing-guide.md) §5). Categories follow ISO/IEC 25010. Mark an unknown target `(proposed, OQ-nnn)`.
+> Artefact A3. Every NFR has statement, metric, target, condition and measurement (spec-writing-guide.md §5). Categories follow ISO/IEC 25010. Mark an unknown target `(proposed, OQ-nnn)`. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 ## Reference conditions
 

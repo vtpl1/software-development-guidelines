@@ -1,6 +1,6 @@
 # <Product>: Vision and scope
 
-> Artefact A1, phase P0, gate G0. Owner: product owner. Layer L1 and L2 of [spec-writing-guide.md](../../specification/spec-writing-guide.md) §2.
+> Artefact A1, phase P0, gate G0. Owner: product owner. Layer L1 and L2 of spec-writing-guide.md §2. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|

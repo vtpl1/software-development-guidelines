@@ -22,7 +22,7 @@ python -m dev_process_tools ci --merge --base origin/main --head HEAD --head-ref
 
 - Briefs live in `docs/briefs/<task-id>.md` (the `ci` check reads them from there). Branch `docs/<task-id>-<slug>`.
 - Writing follows [specification/writing-rules.md](specification/writing-rules.md) and [specification/document-size-limits.md](specification/document-size-limits.md).
-- Say each rule once. Link to it by document and section (a relative link followed by §n) instead of restating it; the links check fails a reference to a missing section.
+- Say each rule once. Link to it by document and section (a relative link followed by §n) instead of restating it; the links check fails a reference to a missing section. Exception: `templates/` and `process/agent-operating-rules.md` are copied into projects, so they name the document and section as plain text; check those sections by hand.
 - Never reuse or renumber a `PRC-` or `CA-` ID. A withdrawn rule keeps its row with "Withdrawn in vX.Y.Z: <reason>".
 - A change records its version effect (MINOR for a new or stricter rule, PATCH for wording, MAJOR for removal or loosening) and a CHANGELOG line, in the same PR.
 - Templates under `templates/` hold placeholders in `<angle brackets>`; never fill them with real project data here.

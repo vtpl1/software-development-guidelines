@@ -1,6 +1,6 @@
 # <nn>. <Module name> (<AREA>)
 
-> Artefact A2, functional requirements for one module. Rules: [spec-writing-guide.md](../../specification/spec-writing-guide.md) §3 and §4. Review: [requirement-checklist.md](../../specification/requirement-checklist.md). One file per module; IDs `FR-<AREA>-nnn`.
+> Artefact A2, functional requirements for one module. Rules: spec-writing-guide.md §3 and §4. Review: requirement-checklist.md. One file per module; IDs `FR-<AREA>-nnn`. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 **Purpose:** <one line: what the user gets from this module.>
 

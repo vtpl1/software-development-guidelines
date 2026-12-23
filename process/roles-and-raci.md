@@ -51,7 +51,7 @@ R = does the work, A = accountable (one per row), C = consulted, I = informed.
 | Implementation | — | I | A | I | I | — | R (implementer) |
 | Holdout tests | — | — | I | A | — | — | R (test author) |
 | Verification | — | I | A | C | C | — | R (verifier) |
-| Merge to `main` | I | C (contracts) | A | C | C (critical) | — | — |
+| Merge to `main` | I | C (contracts) | A | C | C (critical) | — | R (merge agent, after human approval) |
 | Release | C | I | C | C | C | A | R (release) |
 | Incident response | I | C | C | I | C | I | — |
 

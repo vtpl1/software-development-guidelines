@@ -73,4 +73,4 @@ Add these to every threat model in a project built with agents:
 | Hallucinated or typo-squatted dependency | Dependency intake check (§4); lockfiles with hashes; registry allowlist |
 | Licence contamination from memorised code | Snippet scanning on release builds; implement from standards, not from memory |
 | Weakened tests or checks | Separation of duties; CI configuration protected; verifier checks test diffs specifically |
-| Over-privileged agent actions (deploy, delete, merge) | Agents never hold merge, deploy or production rights |
+| Over-privileged agent actions (deploy, delete, merge) | Agents never hold deploy or production rights; only the merge agent holds merge rights, used after human approval ([source-control-and-release.md](source-control-and-release.md) §2.3) |

@@ -64,7 +64,7 @@ Each repository maps its paths to these IDs in `CODEOWNERS`, so the repository h
 | Critical change: controls of §2.2 | Must | Must |
 | Contract change: architect approval | — | Must |
 | Merge by the merge agent: a human approval after the last commit, and the checks of [source-control-and-release.md](source-control-and-release.md) §2.3 | Must | Must |
-| Admins can bypass protection | Must not | Must not |
+| Anyone with write access bypasses these rules | Must not | Must not |
 
 ## 4. Verifier configuration
 

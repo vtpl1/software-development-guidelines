@@ -1,6 +1,6 @@
 # Spike report: SP-<n> <question>
 
-> A spike answers one question in 10 working days or fewer; its code is thrown away ([../../01-choosing-a-tier.md](../../01-choosing-a-tier.md) §2). Report: 3,000 words or fewer, with a conclusion of 200 or fewer first.
+> A spike answers one question in 10 working days or fewer; its code is thrown away (01-choosing-a-tier.md §2). Report: 3,000 words or fewer, with a conclusion of 200 or fewer first. Document names here refer to software-development-guidelines at the tag `agent-config.yaml` pins.
 
 | Item | Value |
 |---|---|

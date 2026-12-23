@@ -27,7 +27,8 @@ Data residency rules of a customer or region (for example India or the EU) apply
 | Write to allowed paths on its own branch | Yes |
 | Run builds and tests locally or in a sandbox | Yes |
 | Open a PR | When the brief grants it |
-| Merge, deploy, change repository settings | Never |
+| Merge | Only the merge agent, after human approval ([source-control-and-release.md](source-control-and-release.md) §2.3) |
+| Deploy, change repository settings | Never |
 | Access production systems or data | Never |
 | Install tools or packages globally on a shared host | Only with a brief that says so |
 | Open network access | Limited to package registries and approved hosts |
