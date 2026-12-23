@@ -15,7 +15,7 @@ Every process rule that matters, with its ID and the thing that enforces it. Pri
 
 ## 2. Rules
 
-Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.2.0; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
+Status: **ready** = a check in [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) v0.5.1; **extract** = exists in VRTCX tooling, to move to shared tooling (§4); **build** = to write; **setting** = configure the host.
 
 | ID | Rule | Source | Enforcer | How | Status |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ python -m dev_process_tools ci --merge --base origin/main --head origin/<branch>
   --head-ref <branch> --pr-text pr.txt --tier <lite|full>
 ```
 
-Until `--attest` exists, paste this output into the PR's "How it was tested" section; the person merging reruns it before merging.
+Until the repository has the `.github/allowed_signers` file that `--attest` needs, paste this output into the PR's "How it was tested" section; the person merging reruns it before merging.
 
 Install the commit-msg hook once per clone:
 

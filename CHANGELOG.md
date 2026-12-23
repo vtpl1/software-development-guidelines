@@ -2,6 +2,13 @@
 
 > Every change to a rule, a template or a check reference, newest first. Versioning: [README](README.md#changing-these-guidelines).
 
+## 3.1.2 (2026-12-23)
+
+PATCH: check references only; no rule changes.
+
+- `AGENTS.md` and `enforcement-map.md` §2 name vtpl1/dev-process-tools v0.5.1 (was v0.2.0).
+- `enforcement-map.md` §3: `--attest` exists; it needs `.github/allowed_signers` in the repository.
+
 ## 3.1.1 (2026-12-23)
 
 PATCH: fixes only; no rule changes.

@@ -4,7 +4,7 @@ How this organisation builds software when AI agent sessions write most of the c
 
 | Item | Value |
 |---|---|
-| Version | 3.1.1 (2026-12-23), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
+| Version | 3.1.2 (2026-12-23), draft for review. Changes: [CHANGELOG.md](CHANGELOG.md) |
 | Owner | Head of Engineering (process owner) |
 | Applies to | Every software project, product and internal tool |
 | Companion repositories | [vtpl1/coding-guidelines](https://github.com/vtpl1/coding-guidelines) (how code is written), [vtpl1/dev-process-tools](https://github.com/vtpl1/dev-process-tools) (checks that enforce these rules) |
